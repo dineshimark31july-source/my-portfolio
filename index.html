@@ -1,405 +1,755 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dinesh Kumar | Web Developer & CMS Specialist</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Dinesh Kumar | WordPress, Shopify & Frontend Web Developer</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Google Fonts: Plus Jakarta Sans & Fira Code -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome for Crisp Tech & Social Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        mono: ['"Fira Code"', 'monospace'],
-                    },
-                    colors: {
-                        darkBg: '#0a0f1c',
-                        cardBg: 'rgba(17, 24, 39, 0.7)',
-                        accentCyan: '#06b6d4',
-                        accentIndigo: '#6366f1',
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Slick Carousel CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
 
     <style>
         /* ==========================================================================
-           CUSTOM ANIMATIONS & GLASSMORPHISM STYLES
+           1. ROOT VARIABLES & BASE TYPOGRAPHY
            ========================================================================== */
+        :root {
+            --bg-primary: #090d16;
+            --bg-secondary: #101726;
+            --bg-card: rgba(20, 29, 47, 0.72);
+            --border-glass: rgba(255, 255, 255, 0.09);
+            --accent-cyan: #06b6d4;
+            --accent-indigo: #6366f1;
+            --accent-emerald: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --gradient-brand: linear-gradient(135deg, #06b6d4 0%, #6366f1 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background-color: #0a0f1c;
-            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
             overflow-x: hidden;
+            position: relative;
+            background-image: radial-gradient(rgba(99, 102, 241, 0.14) 1px, transparent 1px);
+            background-size: 30px 30px;
         }
 
-        /* Animated Background Blobs */
-        @keyframes blobFloat {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(30px, -40px) scale(1.08); }
-            66% { transform: translate(-25px, 25px) scale(0.95); }
-        }
-        .animate-blob {
-            animation: blobFloat 10s infinite ease-in-out;
-        }
-        .animation-delay-2000 {
-            animation-delay: 2s;
-        }
-        .animation-delay-4000 {
-            animation-delay: 4s;
+        .font-mono {
+            font-family: 'Fira Code', monospace;
         }
 
-        /* Hero Profile Card Floating Animation */
-        @keyframes heroFloat {
+        .text-gradient {
+            background: linear-gradient(135deg, #22d3ee 0%, #818cf8 50%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ==========================================================================
+           2. AMBIENT FLOATING ORBS & KEYFRAME ANIMATIONS
+           ========================================================================== */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(95px);
+            z-index: -1;
+            pointer-events: none;
+            animation: orbDrift 14s ease-in-out infinite alternate;
+        }
+        .orb-1 {
+            width: 380px;
+            height: 380px;
+            background: rgba(6, 182, 212, 0.18);
+            top: -80px;
+            left: -80px;
+        }
+        .orb-2 {
+            width: 440px;
+            height: 440px;
+            background: rgba(99, 102, 241, 0.18);
+            top: 35%;
+            right: -110px;
+            animation-delay: 3s;
+        }
+        .orb-3 {
+            width: 360px;
+            height: 360px;
+            background: rgba(16, 185, 129, 0.12);
+            bottom: -80px;
+            left: 25%;
+            animation-delay: 6s;
+        }
+
+        @keyframes orbDrift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, -35px) scale(1.1); }
+        }
+
+        @keyframes floatHero {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-14px); }
         }
-        .animate-hero-float {
-            animation: heroFloat 5s ease-in-out infinite;
-        }
 
-        /* Rotating Gradient Glow Ring around Profile Picture */
-        @keyframes spinGradient {
+        @keyframes spinGlow {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
-        .profile-glow-ring {
-            background: conic-gradient(from 0deg, #06b6d4, #6366f1, #ec4899, #06b6d4);
-            animation: spinGradient 6s linear infinite;
+
+        @keyframes pulseBadge {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
         }
 
-        /* Typing Cursor Blink */
-        @keyframes blink {
+        @keyframes blinkCursor {
             0%, 100% { opacity: 1; }
             50% { opacity: 0; }
         }
+
+        /* ==========================================================================
+           3. GLASSMORPHISM CARDS & BUTTONS
+           ========================================================================== */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-glass);
+            border-radius: 22px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(6, 182, 212, 0.45);
+            box-shadow: 0 18px 42px rgba(6, 182, 212, 0.18);
+        }
+
+        .btn-brand {
+            background: var(--gradient-brand);
+            color: #ffffff;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 26px;
+            box-shadow: 0 8px 24px rgba(6, 182, 212, 0.28);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-brand:hover {
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(99, 102, 241, 0.42);
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.05);
+            color: #e2e8f0;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 12px 26px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-glass:hover {
+            color: #22d3ee;
+            border-color: #22d3ee;
+            background: rgba(6, 182, 212, 0.08);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           4. NAVBAR STYLING
+           ========================================================================== */
+        .navbar-custom {
+            padding: 16px 0;
+            transition: all 0.35s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        .navbar-custom.scrolled {
+            background: rgba(9, 13, 22, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom-color: rgba(255, 255, 255, 0.08);
+            padding: 11px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .brand-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--gradient-brand);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fira Code', monospace;
+            font-weight: 700;
+            color: #fff;
+            font-size: 1.05rem;
+            box-shadow: 0 6px 18px rgba(6, 182, 212, 0.32);
+        }
+
+        .navbar-custom .nav-link {
+            color: #cbd5e1;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 8px 15px !important;
+            transition: color 0.25s ease;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active {
+            color: #22d3ee;
+        }
+
+        .navbar-toggler {
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 8px 12px;
+            border-radius: 10px;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        /* ==========================================================================
+           5. HERO SECTION & PROFILE IMAGE FRAME
+           ========================================================================== */
+        .hero-section {
+            min-height: 100vh;
+            padding-top: 115px;
+            padding-bottom: 70px;
+            display: flex;
+            align-items: center;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 18px;
+            border-radius: 50px;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            color: #67e8f9;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background-color: #10b981;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+        }
+
         .typing-cursor {
             display: inline-block;
             width: 3px;
-            height: 1.1em;
-            background-color: #06b6d4;
-            margin-left: 4px;
+            height: 1.15em;
+            background: #22d3ee;
+            margin-left: 5px;
             vertical-align: middle;
-            animation: blink 0.8s infinite;
+            animation: blinkCursor 0.8s infinite;
         }
 
-        /* Glassmorphism Card Utility */
-        .glass-card {
-            background: rgba(17, 25, 45, 0.65);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        /* Animated Profile Photo Frame */
+        .hero-photo-wrapper {
+            position: relative;
+            max-width: 350px;
+            margin: 0 auto;
+            animation: floatHero 5.5s ease-in-out infinite;
         }
-        .glass-card:hover {
+
+        .photo-glow-border {
+            position: relative;
+            padding: 4px;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 22px 55px rgba(6, 182, 212, 0.25);
+        }
+
+        .photo-glow-border::before {
+            content: "";
+            position: absolute;
+            inset: -50%;
+            background: conic-gradient(from 0deg, #06b6d4, #6366f1, #10b981, #ec4899, #06b6d4);
+            animation: spinGlow 7s linear infinite;
+            z-index: 0;
+        }
+
+        .photo-inner-box {
+            position: relative;
+            z-index: 1;
+            background: #0d1424;
+            padding: 10px;
+            border-radius: 24px;
+        }
+
+        .profile-img-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #172033;
+        }
+
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .hero-photo-wrapper:hover .profile-img-container img {
+            transform: scale(1.04);
+        }
+
+        .photo-caption-overlay {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 28px 16px 14px;
+            background: linear-gradient(to top, rgba(9, 13, 22, 0.95) 15%, rgba(9, 13, 22, 0.4) 70%, transparent 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .floating-skill-chip {
+            position: absolute;
+            z-index: 3;
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+            animation: pulseBadge 4s ease-in-out infinite;
+        }
+
+        .chip-shopify {
+            top: 28px;
+            left: -24px;
+        }
+
+        .chip-wordpress {
+            bottom: 58px;
+            right: -24px;
+            animation-delay: 1.8s;
+        }
+
+        @media (max-width: 575.98px) {
+            .chip-shopify { left: -8px; top: 16px; padding: 8px 11px; }
+            .chip-wordpress { right: -8px; bottom: 48px; padding: 8px 11px; }
+            .profile-img-container { height: 360px; }
+        }
+
+        /* ==========================================================================
+           6. SLICK SLIDER CUSTOMIZATION (SKILLS & FEATURED SITES)
+           ========================================================================== */
+        .slick-slide {
+            padding: 10px 12px;
+        }
+
+        .slick-dots {
+            bottom: -36px;
+        }
+
+        .slick-dots li button:before {
+            color: #64748b;
+            font-size: 10px;
+            opacity: 0.6;
+        }
+
+        .slick-dots li.slick-active button:before {
+            color: #22d3ee;
+            opacity: 1;
+        }
+
+        .slider-nav-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #f8fafc;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .slider-nav-btn:hover {
+            background: var(--gradient-brand);
+            border-color: transparent;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Skill Progress Bar */
+        .skill-progress-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .skill-progress-fill {
+            height: 100%;
+            border-radius: 99px;
+            background: var(--gradient-brand);
+        }
+
+        /* ==========================================================================
+           7. LIVE PORTFOLIO SHOWCASE CARDS & FILTER TABS
+           ========================================================================== */
+        .filter-pill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+            padding: 9px 20px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .filter-pill:hover {
+            color: #fff;
             border-color: rgba(6, 182, 212, 0.45);
-            box-shadow: 0 12px 40px -10px rgba(6, 182, 212, 0.25);
         }
 
-        /* Scroll Reveal Animation States */
-        .reveal {
-            opacity: 0;
-            transform: translateY(32px);
-            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        .filter-pill.active {
+            background: var(--gradient-brand);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 8px 20px rgba(6, 182, 212, 0.3);
         }
-        .reveal.active {
+
+        /* Browser Mockup Header inside Project Cards */
+        .browser-preview {
+            border-radius: 16px 16px 0 0;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+        }
+
+        .browser-topbar {
+            background: rgba(9, 13, 22, 0.85);
+            padding: 9px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .browser-dots span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 4px;
+        }
+
+        .browser-url-bar {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 6px;
+            padding: 2px 10px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.72rem;
+            color: #94a3b8;
+            max-width: 195px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .project-banner-visual {
+            height: 155px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .tech-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.74rem;
+            background: rgba(6, 182, 212, 0.12);
+            color: #67e8f9;
+            border: 1px solid rgba(6, 182, 212, 0.22);
+        }
+
+        /* ==========================================================================
+           8. EXPERIENCE TIMELINE & FORM INPUTS
+           ========================================================================== */
+        .timeline-wrapper {
+            position: relative;
+            padding-left: 32px;
+            border-left: 2px solid rgba(99, 102, 241, 0.35);
+        }
+
+        .timeline-node {
+            position: relative;
+            margin-bottom: 28px;
+        }
+
+        .timeline-node::before {
+            content: "";
+            position: absolute;
+            left: -40px;
+            top: 22px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #22d3ee;
+            box-shadow: 0 0 0 5px rgba(34, 211, 238, 0.2);
+        }
+
+        .form-control-dark,
+        .form-select-dark {
+            background-color: rgba(9, 13, 22, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #f8fafc;
+            border-radius: 12px;
+            padding: 12px 16px;
+        }
+
+        .form-control-dark::placeholder {
+            color: #64748b;
+        }
+
+        .form-control-dark:focus,
+        .form-select-dark:focus {
+            background-color: rgba(9, 13, 22, 0.95);
+            border-color: #22d3ee;
+            color: #ffffff;
+            box-shadow: 0 0 0 0.2rem rgba(34, 211, 238, 0.18);
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-item.is-visible {
             opacity: 1;
             transform: translateY(0);
         }
 
-        /* Subtle Grid Background Pattern */
-        .bg-grid-pattern {
-            background-image: radial-gradient(rgba(99, 102, 241, 0.15) 1px, transparent 1px);
-            background-size: 28px 28px;
+        /* Custom Toast Alert */
+        .custom-toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1080;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(34, 211, 238, 0.45);
+            color: #fff;
+            padding: 14px 20px;
+            border-radius: 14px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateY(120px);
+            opacity: 0;
+            transition: all 0.35s ease;
+            pointer-events: none;
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0a0f1c;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1e293b;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #06b6d4;
+        .custom-toast.show {
+            transform: translateY(0);
+            opacity: 1;
         }
     </style>
 </head>
-<body class="bg-grid-pattern antialiased selection:bg-cyan-500 selection:text-white">
+<body>
 
     <!-- Ambient Background Glow Orbs -->
-    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
-        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl animate-blob"></div>
-        <div class="absolute top-[30%] right-[-5%] w-[28rem] h-[28rem] bg-indigo-600/20 rounded-full blur-3xl animate-blob animation-delay-2000"></div>
-        <div class="absolute bottom-[-10%] left-[25%] w-96 h-96 bg-purple-600/15 rounded-full blur-3xl animate-blob animation-delay-4000"></div>
-    </div>
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
 
     <!-- ==========================================================================
-         NAVIGATION BAR
+         NAVIGATION BAR (BOOTSTRAP 5)
          ========================================================================== -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <!-- Brand Logo -->
-                <a href="#home" class="flex items-center gap-2.5 group">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center font-mono font-bold text-white text-lg shadow-lg shadow-cyan-500/25 group-hover:scale-105 transition-transform">
-                        DK
-                    </div>
-                    <span class="font-bold text-xl tracking-tight text-white">
-                        Dinesh<span class="text-cyan-400">.dev</span>
-                    </span>
-                </a>
+    <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark fixed-top navbar-custom">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="#home">
+                <span class="brand-badge">DK</span>
+                <span class="fw-bold fs-4 text-white">Dinesh<span style="color:#22d3ee;">.dev</span></span>
+            </a>
 
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center gap-8">
-                    <a href="#home" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Home</a>
-                    <a href="#about" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">About</a>
-                    <a href="#skills" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Skills</a>
-                    <a href="#experience" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Experience</a>
-                    <a href="#projects" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Projects</a>
-                    <a href="#contact" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:-translate-y-0.5 transition-all">
-                        Hire Me
-                    </a>
-                </nav>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-                <!-- Mobile Menu Button -->
-                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl glass-card text-slate-200 hover:text-cyan-400">
-                    <i class="fa-solid fa-bars text-xl"></i>
-                </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills Slider</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Live Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a class="btn-brand py-2 px-4" href="#contact">
+                            <span>Hire Me</span>
+                            <i class="fa-solid fa-arrow-right small"></i>
+                        </a>
+                    </li>
+                </ul>
             </div>
         </div>
-
-        <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden md:hidden glass-card mx-4 mt-2 rounded-2xl p-5 border border-slate-700/60">
-            <div class="flex flex-col space-y-3">
-                <a href="#home" class="mobile-link px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 font-medium">Home</a>
-                <a href="#about" class="mobile-link px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 font-medium">About</a>
-                <a href="#skills" class="mobile-link px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 font-medium">Skills</a>
-                <a href="#experience" class="mobile-link px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 font-medium">Experience</a>
-                <a href="#projects" class="mobile-link px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 font-medium">Projects</a>
-                <a href="#contact" class="mobile-link mt-2 text-center px-4 py-3 rounded-xl font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">
-                    Let's Talk
-                </a>
-            </div>
-        </div>
-    </header>
+    </nav>
 
     <!-- ==========================================================================
          HERO SECTION
          ========================================================================== -->
-    <section id="home" class="min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
-            <!-- Left Content Column -->
-            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                <!-- Availability Badge -->
-                <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-card border border-cyan-500/30 text-xs sm:text-sm font-medium text-cyan-300">
-                    <span class="relative flex h-2.5 w-2.5">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-                    </span>
-                    Available for Freelance & Full-Time Roles
-                </div>
-
-                <!-- Main Headline -->
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-                    Hi, I'm <br class="hidden sm:inline">
-                    <span class="bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">
-                        Dinesh Kumar
-                    </span>
-                </h1>
-
-                <!-- Dynamic Typing Subtitle -->
-                <div class="text-xl sm:text-2xl lg:text-3xl font-semibold text-slate-200 font-mono h-10 flex items-center justify-center lg:justify-start">
-                    <span class="text-cyan-400 mr-2">&gt;</span>
-                    <span id="typing-text"></span><span class="typing-cursor"></span>
-                </div>
-
-                <!-- Concise Value Proposition -->
-                <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                    Passionate Web Developer with <span class="text-white font-semibold">3+ years of hands-on experience</span> crafting high-converting <span class="text-cyan-400 font-medium">Shopify stores</span>, custom <span class="text-indigo-400 font-medium">WordPress websites</span>, and responsive frontend experiences using HTML5, CSS3, JavaScript, jQuery, Webflow & modern CMS platforms.
-                </p>
-
-                <!-- Primary & Secondary CTA Buttons -->
-                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-                    <a href="#projects" class="px-7 py-3.5 rounded-xl font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/45 hover:-translate-y-0.5 transition-all flex items-center gap-2">
-                        <span>Explore My Work</span>
-                        <i class="fa-solid fa-arrow-right text-sm"></i>
-                    </a>
-                    <a href="#contact" class="px-7 py-3.5 rounded-xl font-semibold glass-card text-slate-200 hover:text-cyan-400 hover:-translate-y-0.5 transition-all flex items-center gap-2">
-                        <i class="fa-regular fa-paper-plane text-cyan-400"></i>
-                        <span>Contact Me</span>
-                    </a>
-                </div>
-
-                <!-- Quick Stats Bar -->
-                <div class="grid grid-cols-3 gap-4 pt-6 max-w-lg mx-auto lg:mx-0 border-t border-slate-800/80">
-                    <div>
-                        <p class="text-2xl sm:text-3xl font-extrabold text-white">3+</p>
-                        <p class="text-xs sm:text-sm text-slate-400">Years Experience</p>
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+                <!-- Left Intro Column -->
+                <div class="col-lg-7 text-center text-lg-start">
+                    <div class="status-pill mb-4">
+                        <span class="status-dot"></span>
+                        <span>Available for Freelance & Full-Time Projects</span>
                     </div>
-                    <div>
-                        <p class="text-2xl sm:text-3xl font-extrabold text-cyan-400">50+</p>
-                        <p class="text-xs sm:text-sm text-slate-400">Websites Built</p>
+
+                    <h1 class="display-4 fw-extrabold mb-3" style="line-height: 1.15;">
+                        Hi, I'm <span class="text-gradient">Dinesh Kumar</span>
+                    </h1>
+
+                    <div class="fs-3 fw-bold font-mono mb-4" style="min-height: 44px; color: #e2e8f0;">
+                        <span style="color: #22d3ee;">&gt;</span>
+                        <span id="typedRole"></span><span class="typing-cursor"></span>
                     </div>
-                    <div>
-                        <p class="text-2xl sm:text-3xl font-extrabold text-indigo-400">100%</p>
-                        <p class="text-xs sm:text-sm text-slate-400">Client Satisfaction</p>
+
+                    <p class="lead mb-4" style="color: var(--text-muted); font-size: 1.08rem; max-width: 620px; margin-left: auto; margin-right: auto;" class="mx-lg-0">
+                        Creative & detail-oriented Web Developer with <strong class="text-white">3+ years of experience</strong> building high-converting <strong style="color:#34d399;">Shopify e-commerce stores</strong>, custom <strong style="color:#38bdf8;">WordPress websites</strong>, <strong style="color:#a78bfa;">Webflow</strong> builds, and responsive interfaces using <strong class="text-white">HTML5, CSS3, Bootstrap, JavaScript & jQuery</strong>.
+                    </p>
+
+                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3 mb-5">
+                        <a href="#projects" class="btn-brand">
+                            <i class="fa-solid fa-globe"></i>
+                            <span>View Live Websites</span>
+                        </a>
+                        <a href="#contact" class="btn-glass">
+                            <i class="fa-regular fa-paper-plane" style="color:#22d3ee;"></i>
+                            <span>Let's Work Together</span>
+                        </a>
+                    </div>
+
+                    <!-- Key Metrics Row -->
+                    <div class="row g-3 pt-3 border-top" style="border-color: rgba(255,255,255,0.08) !important; max-width: 520px; margin: 0 auto;" class="mx-lg-0">
+                        <div class="col-4">
+                            <h3 class="fw-extrabold mb-0 text-white">3+</h3>
+                            <small style="color: var(--text-muted);">Years Exp.</small>
+                        </div>
+                        <div class="col-4">
+                            <h3 class="fw-extrabold mb-0" style="color:#22d3ee;">50+</h3>
+                            <small style="color: var(--text-muted);">Live Sites</small>
+                        </div>
+                        <div class="col-4">
+                            <h3 class="fw-extrabold mb-0" style="color:#818cf8;">100%</h3>
+                            <small style="color: var(--text-muted);">Responsive</small>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Right Profile Visual Column -->
-            <div class="lg:col-span-5 flex justify-center">
-                <div class="relative animate-hero-float">
-                    <!-- Outer Rotating Gradient Ring -->
-                    <div class="relative p-1.5 rounded-[2rem] profile-glow-ring shadow-2xl shadow-cyan-500/20">
-                        <div class="bg-[#0d1425] p-3 rounded-[1.85rem]">
-                            <!-- Profile Image Container -->
-                            <!-- NOTE: To use your local image, keep 'image_da9837.jpg' in the same folder as this HTML file -->
-                            <div class="relative w-72 h-80 sm:w-80 sm:h-96 rounded-2xl overflow-hidden bg-slate-800">
-                                <img 
-                                    src="image_da9837.jpg" 
-                                    alt="Dinesh Kumar - Web Developer" 
-                                    class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
-                                    onerror="this.onerror=null; this.src='https://placehold.co/400x480/111827/06b6d4?text=Dinesh+Kumar';"
-                                >
-                                <!-- Subtle Bottom Gradient Overlay -->
-                                <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0a0f1c] via-[#0a0f1c]/50 to-transparent"></div>
-                                <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
-                                    <div>
-                                        <p class="text-white font-bold text-sm">Dinesh Kumar</p>
-                                        <p class="text-cyan-400 text-xs font-mono">WordPress & Shopify Dev</p>
+                <!-- Right Profile Image Column -->
+                <div class="col-lg-5">
+                    <div class="hero-photo-wrapper">
+                        <!-- Floating Shopify Badge -->
+                        <div class="floating-skill-chip chip-shopify">
+                            <div class="rounded-3 d-flex align-items-center justify-content-center" style="width:36px; height:36px; background: rgba(16,185,129,0.18); color:#34d399;">
+                                <i class="fa-brands fa-shopify fs-5"></i>
+                            </div>
+                            <div class="text-start">
+                                <div class="fw-bold text-white" style="font-size:0.8rem;">Shopify Expert</div>
+                                <div style="font-size:0.68rem; color:#94a3b8;">Liquid & Stores</div>
+                            </div>
+                        </div>
+
+                        <!-- Main Profile Photo Card -->
+                        <div class="photo-glow-border">
+                            <div class="photo-inner-box">
+                                <div class="profile-img-container">
+                                    <!-- Save your uploaded photo as "profile.jpg" in the same folder as index.html before pushing to GitHub -->
+                                    <img
+                                        id="heroProfileImg"
+                                        src="profile.jpg"
+                                        alt="Dinesh Kumar - Web Developer"
+                                        onerror="this.onerror=null; this.src='https://placehold.co/420x480/101726/22d3ee?text=Dinesh+Kumar';"
+                                    >
+                                    <div class="photo-caption-overlay">
+                                        <div>
+                                            <div class="fw-bold text-white" style="font-size: 0.95rem;">Dinesh Kumar</div>
+                                            <div class="font-mono" style="font-size: 0.75rem; color:#22d3ee;">WordPress & Shopify Dev</div>
+                                        </div>
+                                        <span class="badge rounded-pill font-mono" style="background: rgba(6,182,212,0.2); border: 1px solid rgba(6,182,212,0.4); color:#67e8f9;">
+                                            3+ Yrs
+                                        </span>
                                     </div>
-                                    <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 text-xs font-mono">
-                                        3+ Yrs
-                                    </span>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Floating Tech Badge 1: Shopify -->
-                    <div class="absolute -left-5 top-10 glass-card px-3.5 py-2.5 rounded-2xl flex items-center gap-2.5 shadow-xl border border-emerald-500/30 animate-bounce" style="animation-duration: 3.5s;">
-                        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400">
-                            <i class="fa-brands fa-shopify text-lg"></i>
-                        </div>
-                        <div>
-                            <p class="text-xs font-bold text-white">Shopify</p>
-                            <p class="text-[10px] text-slate-400">Custom Themes</p>
-                        </div>
-                    </div>
-
-                    <!-- Floating Tech Badge 2: WordPress -->
-                    <div class="absolute -right-5 bottom-14 glass-card px-3.5 py-2.5 rounded-2xl flex items-center gap-2.5 shadow-xl border border-sky-500/30 animate-bounce" style="animation-duration: 4.2s;">
-                        <div class="w-8 h-8 rounded-lg bg-sky-500/20 flex items-center justify-center text-sky-400">
-                            <i class="fa-brands fa-wordpress text-lg"></i>
-                        </div>
-                        <div>
-                            <p class="text-xs font-bold text-white">WordPress</p>
-                            <p class="text-[10px] text-slate-400">& All CMS</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- ==========================================================================
-         ABOUT SECTION
-         ========================================================================== -->
-    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto">
-            <div class="reveal text-center max-w-3xl mx-auto mb-14">
-                <span class="font-mono text-cyan-400 text-sm tracking-wider uppercase">// About Me</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Turning Ideas Into Fast, Scalable Websites</h2>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-                <!-- Bio Card -->
-                <div class="reveal lg:col-span-7 glass-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
-                    <div class="space-y-4">
-                        <div class="inline-flex items-center gap-2 text-cyan-400 font-mono text-sm">
-                            <i class="fa-solid fa-terminal"></i>
-                            <span>who_am_i.js</span>
-                        </div>
-                        <h3 class="text-2xl font-bold text-white">
-                            I'm Dinesh Kumar — A Results-Driven Web Developer & CMS Specialist
-                        </h3>
-                        <p class="text-slate-300 leading-relaxed">
-                            Over the past <strong class="text-white">3 years</strong>, I have specialized in designing, developing, and optimizing websites for startups, agencies, and e-commerce brands. Whether it's building a custom <strong class="text-cyan-400">Shopify</strong> storefront from scratch, crafting dynamic <strong class="text-indigo-400">WordPress</strong> websites with Elementor/custom themes, or launching sleek sites on <strong class="text-purple-400">Webflow & other CMS platforms</strong>, I focus on clean code, speed, and mobile-first user experience.
-                        </p>
-                        <p class="text-slate-400 leading-relaxed">
-                            My strong command of core frontend technologies—<span class="text-slate-200">HTML5, CSS3, JavaScript, and jQuery</span>—allows me to go beyond standard templates and create custom interactive features that help businesses stand out.
-                        </p>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 pt-6 border-t border-slate-800">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
-                                <i class="fa-solid fa-code"></i>
+                        <!-- Floating WordPress Badge -->
+                        <div class="floating-skill-chip chip-wordpress">
+                            <div class="rounded-3 d-flex align-items-center justify-content-center" style="width:36px; height:36px; background: rgba(56,189,248,0.18); color:#38bdf8;">
+                                <i class="fa-brands fa-wordpress fs-5"></i>
                             </div>
-                            <div>
-                                <p class="text-xs text-slate-400">Core Focus</p>
-                                <p class="text-sm font-semibold text-white">Frontend & CMS Dev</p>
+                            <div class="text-start">
+                                <div class="fw-bold text-white" style="font-size:0.8rem;">WordPress & CMS</div>
+                                <div style="font-size:0.68rem; color:#94a3b8;">Webflow & Custom</div>
                             </div>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center">
-                                <i class="fa-solid fa-cart-shopping"></i>
-                            </div>
-                            <div>
-                                <p class="text-xs text-slate-400">E-Commerce</p>
-                                <p class="text-sm font-semibold text-white">Shopify & WooCommerce</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Highlights / Services Grid -->
-                <div class="reveal lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
-                    <div class="glass-card rounded-2xl p-5 flex items-start gap-4 hover:-translate-y-1">
-                        <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 text-xl">
-                            <i class="fa-brands fa-shopify"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-white text-base">Shopify Store Development</h4>
-                            <p class="text-sm text-slate-400 mt-1">Custom Liquid edits, theme setup, speed optimization, and high-converting product pages.</p>
-                        </div>
-                    </div>
-
-                    <div class="glass-card rounded-2xl p-5 flex items-start gap-4 hover:-translate-y-1">
-                        <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0 text-xl">
-                            <i class="fa-brands fa-wordpress"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-white text-base">WordPress & Multi-CMS</h4>
-                            <p class="text-sm text-slate-400 mt-1">Elementor Pro, WooCommerce, Webflow, Wix & custom CMS builds tailored to your brand.</p>
-                        </div>
-                    </div>
-
-                    <div class="glass-card rounded-2xl p-5 flex items-start gap-4 hover:-translate-y-1 sm:col-span-2 lg:col-span-1">
-                        <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0 text-xl">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-white text-base">Custom UI & Animations</h4>
-                            <p class="text-sm text-slate-400 mt-1">Pixel-perfect responsive layouts using HTML5, CSS3, JavaScript, and interactive jQuery.</p>
                         </div>
                     </div>
                 </div>
@@ -408,19 +758,184 @@
     </section>
 
     <!-- ==========================================================================
-         SKILLS SECTION
+         ABOUT & SERVICES SECTION
          ========================================================================== -->
-    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto">
-            <div class="reveal text-center max-w-3xl mx-auto mb-14">
-                <span class="font-mono text-cyan-400 text-sm tracking-wider uppercase">// Tech Stack</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Skills & Technologies</h2>
-                <p class="text-slate-400 mt-3">Tools and platforms I use daily to bring digital products to life.</p>
+    <section id="about" class="py-5">
+        <div class="container py-4">
+            <div class="text-center mb-5 reveal-item">
+                <span class="font-mono text-uppercase small" style="color:#22d3ee; letter-spacing: 2px;">// About & Expertise</span>
+                <h2 class="display-6 fw-bold mt-2">Crafting High-Performing Websites Across All CMS</h2>
             </div>
 
-            <!-- Interactive Skills Grid -->
-            <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <!-- Populated dynamically via JS for clean maintenance & smooth progress animation -->
+            <div class="row g-4 align-items-stretch">
+                <!-- Left About Card with Mini Profile Photo -->
+                <div class="col-lg-6 reveal-item">
+                    <div class="glass-card p-4 p-md-5 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-center gap-3 mb-4">
+                                <img
+                                    src="profile.jpg"
+                                    alt="Dinesh Kumar"
+                                    class="rounded-circle border border-2 border-info"
+                                    style="width: 68px; height: 68px; object-fit: cover; object-position: top center;"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/150x150/111827/22d3ee?text=DK';"
+                                >
+                                <div>
+                                    <h3 class="h4 fw-bold mb-1 text-white">Dinesh Kumar</h3>
+                                    <p class="mb-0 font-mono small" style="color:#22d3ee;">Full-Stack CMS & Frontend Web Developer</p>
+                                </div>
+                            </div>
+
+                            <p style="color: #cbd5e1; line-height: 1.75;">
+                                With <strong class="text-white">3+ years of real-world agency and freelance experience</strong>, I help brands, startups, and e-commerce businesses launch fast, visually engaging, and conversion-focused websites.
+                            </p>
+                            <p style="color: var(--text-muted); line-height: 1.75;">
+                                From international Shopify stores like <strong class="text-white">Old Soles Australia</strong> and <strong class="text-white">D-Nature USA</strong> to enterprise catalogs like <strong class="text-white">EsaiTech</strong> and modern agency sites like <strong class="text-white">PixelWave Tech</strong>, I combine clean <strong class="text-white">HTML5, CSS3, Bootstrap, JavaScript & jQuery</strong> with powerful CMS ecosystems.
+                            </p>
+                        </div>
+
+                        <div class="row g-3 pt-3 mt-3 border-top" style="border-color: rgba(255,255,255,0.08) !important;">
+                            <div class="col-sm-6 d-flex align-items-center gap-2">
+                                <i class="fa-solid fa-circle-check" style="color:#10b981;"></i>
+                                <span class="small text-white fw-medium">Pixel-Perfect Figma to Code</span>
+                            </div>
+                            <div class="col-sm-6 d-flex align-items-center gap-2">
+                                <i class="fa-solid fa-circle-check" style="color:#10b981;"></i>
+                                <span class="small text-white fw-medium">Core Web Vitals Speed Tuning</span>
+                            </div>
+                            <div class="col-sm-6 d-flex align-items-center gap-2">
+                                <i class="fa-solid fa-circle-check" style="color:#10b981;"></i>
+                                <span class="small text-white fw-medium">Custom Shopify & WP Themes</span>
+                            </div>
+                            <div class="col-sm-6 d-flex align-items-center gap-2">
+                                <i class="fa-solid fa-circle-check" style="color:#10b981;"></i>
+                                <span class="small text-white fw-medium">Multi-CMS & Webflow Builds</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 2x2 Service Cards -->
+                <div class="col-lg-6 reveal-item">
+                    <div class="row g-3 h-100">
+                        <div class="col-sm-6">
+                            <div class="glass-card p-4 h-100">
+                                <div class="rounded-3 d-inline-flex align-items-center justify-content-center mb-3" style="width:48px; height:48px; background:rgba(16,185,129,0.15); color:#34d399;">
+                                    <i class="fa-brands fa-shopify fs-4"></i>
+                                </div>
+                                <h4 class="h5 fw-bold text-white">Shopify Stores</h4>
+                                <p class="small mb-0" style="color: var(--text-muted); line-height: 1.65;">
+                                    Custom Liquid sections, AJAX slide carts, collection filters, theme customization & speed optimization.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="glass-card p-4 h-100">
+                                <div class="rounded-3 d-inline-flex align-items-center justify-content-center mb-3" style="width:48px; height:48px; background:rgba(56,189,248,0.15); color:#38bdf8;">
+                                    <i class="fa-brands fa-wordpress fs-4"></i>
+                                </div>
+                                <h4 class="h5 fw-bold text-white">WordPress & Woo</h4>
+                                <p class="small mb-0" style="color: var(--text-muted); line-height: 1.65;">
+                                    Elementor Pro, Divi, ACF custom post types, WooCommerce shops, and secure custom WordPress builds.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="glass-card p-4 h-100">
+                                <div class="rounded-3 d-inline-flex align-items-center justify-content-center mb-3" style="width:48px; height:48px; background:rgba(168,85,247,0.15); color:#c084fc;">
+                                    <i class="fa-solid fa-layer-group fs-4"></i>
+                                </div>
+                                <h4 class="h5 fw-bold text-white">Webflow & All CMS</h4>
+                                <p class="small mb-0" style="color: var(--text-muted); line-height: 1.65;">
+                                    Interactive Webflow animations, dynamic CMS collections, Wix Studio, Squarespace & custom portals.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="glass-card p-4 h-100">
+                                <div class="rounded-3 d-inline-flex align-items-center justify-content-center mb-3" style="width:48px; height:48px; background:rgba(245,158,11,0.15); color:#fbbf24;">
+                                    <i class="fa-solid fa-code fs-4"></i>
+                                </div>
+                                <h4 class="h5 fw-bold text-white">Frontend & jQuery</h4>
+                                <p class="small mb-0" style="color: var(--text-muted); line-height: 1.65;">
+                                    Clean HTML5, CSS3, Bootstrap 5, JavaScript ES6, jQuery sliders, modals & responsive UI engineering.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         INTERACTIVE SKILLS SLIDER SECTION (SLICK CAROUSEL)
+         ========================================================================== -->
+    <section id="skills" class="py-5">
+        <div class="container py-4">
+            <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between mb-4 reveal-item">
+                <div>
+                    <span class="font-mono text-uppercase small" style="color:#22d3ee; letter-spacing: 2px;">// Technical Arsenal</span>
+                    <h2 class="display-6 fw-bold mt-2 mb-1">Core Skills & CMS Technologies</h2>
+                    <p class="mb-0" style="color: var(--text-muted);">Swipe or use arrows to explore my frontend and CMS proficiency.</p>
+                </div>
+                <!-- Custom Slick Slider Arrows -->
+                <div class="d-flex gap-2 mt-3 mt-md-0">
+                    <button type="button" class="slider-nav-btn" id="skillsPrev" aria-label="Previous Skill">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button type="button" class="slider-nav-btn" id="skillsNext" aria-label="Next Skill">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Slick Carousel Container for Skills -->
+            <div id="skillsSlider" class="pb-4 reveal-item">
+                <!-- Populated dynamically via jQuery -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         FEATURED LIVE PROJECTS SLIDER & PORTFOLIO SHOWCASE
+         ========================================================================== -->
+    <section id="projects" class="py-5">
+        <div class="container py-4">
+            <div class="text-center mb-4 reveal-item">
+                <span class="font-mono text-uppercase small" style="color:#22d3ee; letter-spacing: 2px;">// Live Client & Agency Work</span>
+                <h2 class="display-6 fw-bold mt-2">Featured Websites & Portfolio</h2>
+                <p class="mx-auto" style="color: var(--text-muted); max-width: 650px;">
+                    Explore live e-commerce stores, enterprise catalogs, and custom brand websites I've built and worked on. Click any project to inspect details or visit the live URL.
+                </p>
+            </div>
+
+            <!-- Category Filter Pills + Carousel Controls -->
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 reveal-item">
+                <div class="d-flex flex-wrap gap-2" id="projectFilterBar">
+                    <button type="button" class="filter-pill active" data-filter="all">All Projects (6)</button>
+                    <button type="button" class="filter-pill" data-filter="shopify">Shopify / E-Commerce</button>
+                    <button type="button" class="filter-pill" data-filter="wordpress">WordPress & CMS</button>
+                    <button type="button" class="filter-pill" data-filter="frontend">Webflow / Frontend UI</button>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                    <span class="small font-mono d-none d-sm-inline" style="color: var(--text-muted);">Slide:</span>
+                    <button type="button" class="slider-nav-btn" id="projectsPrev" aria-label="Previous Project">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <button type="button" class="slider-nav-btn" id="projectsNext" aria-label="Next Project">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Slick Slider for Live Websites -->
+            <div id="projectsSlider" class="pb-5 reveal-item">
+                <!-- Populated dynamically with all 5 user links + extra showcase -->
             </div>
         </div>
     </section>
@@ -428,65 +943,66 @@
     <!-- ==========================================================================
          EXPERIENCE TIMELINE SECTION
          ========================================================================== -->
-    <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-5xl mx-auto">
-            <div class="reveal text-center max-w-3xl mx-auto mb-14">
-                <span class="font-mono text-cyan-400 text-sm tracking-wider uppercase">// Career Journey</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">3+ Years of Web Development Experience</h2>
-            </div>
-
-            <div class="relative border-l-2 border-slate-800 ml-4 sm:ml-6 space-y-10">
-                <!-- Timeline Item 1 -->
-                <div class="reveal relative pl-8 sm:pl-10">
-                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyan-400 ring-4 ring-cyan-500/20"></span>
-                    <div class="glass-card rounded-2xl p-6 sm:p-7">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                                2024 – Present
-                            </span>
-                            <span class="text-xs font-mono text-slate-400">Full-Time / Senior CMS Role</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white">Senior WordPress & Shopify Developer</h3>
-                        <p class="text-sm text-indigo-400 font-medium mb-3">E-Commerce & Web Solutions</p>
-                        <p class="text-slate-300 text-sm leading-relaxed">
-                            Leading end-to-end development of custom Shopify storefronts and high-traffic WordPress websites. Implementing custom JavaScript/jQuery interactions, optimizing Core Web Vitals, and integrating third-party payment & marketing apps.
-                        </p>
+    <section id="experience" class="py-5">
+        <div class="container py-4">
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <div class="text-center mb-5 reveal-item">
+                        <span class="font-mono text-uppercase small" style="color:#22d3ee; letter-spacing: 2px;">// Career Journey</span>
+                        <h2 class="display-6 fw-bold mt-2">3+ Years of Web Development Experience</h2>
                     </div>
-                </div>
 
-                <!-- Timeline Item 2 -->
-                <div class="reveal relative pl-8 sm:pl-10">
-                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-indigo-500/20"></span>
-                    <div class="glass-card rounded-2xl p-6 sm:p-7">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-                                2023 – 2024
-                            </span>
-                            <span class="text-xs font-mono text-slate-400">Web Development</span>
+                    <div class="timeline-wrapper reveal-item">
+                        <!-- Role 1 -->
+                        <div class="timeline-node">
+                            <div class="glass-card p-4">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                    <span class="badge rounded-pill font-mono px-3 py-2" style="background:rgba(6,182,212,0.16); color:#67e8f9; border:1px solid rgba(6,182,212,0.3);">
+                                        2024 – Present
+                                    </span>
+                                    <span class="small font-mono" style="color: var(--text-muted);">Senior CMS & E-Commerce Developer</span>
+                                </div>
+                                <h3 class="h5 fw-bold text-white mb-1">Lead Shopify & WordPress Developer</h3>
+                                <p class="small mb-2" style="color:#818cf8;">Global E-Commerce & Agency Projects</p>
+                                <p class="small mb-0" style="color:#cbd5e1; line-height: 1.65;">
+                                    Developing and maintaining international Shopify stores and custom WordPress platforms (including footwear, wellness, and IT hardware catalogs). Engineering custom Liquid templates, jQuery interactions, and mobile speed optimizations.
+                                </p>
+                            </div>
                         </div>
-                        <h3 class="text-xl font-bold text-white">CMS & Frontend Web Developer</h3>
-                        <p class="text-sm text-cyan-400 font-medium mb-3">Digital Agency</p>
-                        <p class="text-slate-300 text-sm leading-relaxed">
-                            Built 30+ responsive websites across WordPress (Elementor, WooCommerce), Shopify, Webflow, and other CMS platforms. Converted Figma/XD designs into pixel-perfect HTML5, CSS3, and jQuery templates.
-                        </p>
-                    </div>
-                </div>
 
-                <!-- Timeline Item 3 -->
-                <div class="reveal relative pl-8 sm:pl-10">
-                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-purple-500 ring-4 ring-purple-500/20"></span>
-                    <div class="glass-card rounded-2xl p-6 sm:p-7">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-purple-500/15 text-purple-300 border border-purple-500/30">
-                                2022 – 2023
-                            </span>
-                            <span class="text-xs font-mono text-slate-400">Foundation</span>
+                        <!-- Role 2 -->
+                        <div class="timeline-node">
+                            <div class="glass-card p-4">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                    <span class="badge rounded-pill font-mono px-3 py-2" style="background:rgba(99,102,241,0.16); color:#a5b4fc; border:1px solid rgba(99,102,241,0.3);">
+                                        2023 – 2024
+                                    </span>
+                                    <span class="small font-mono" style="color: var(--text-muted);">Webflow & WordPress Specialist</span>
+                                </div>
+                                <h3 class="h5 fw-bold text-white mb-1">Frontend & Multi-CMS Web Developer</h3>
+                                <p class="small mb-2" style="color:#22d3ee;">Digital Creative Agency</p>
+                                <p class="small mb-0" style="color:#cbd5e1; line-height: 1.65;">
+                                    Delivered 30+ custom websites across WordPress (Elementor, WooCommerce), Webflow, and Shopify. Converted Figma designs into clean, responsive HTML5, CSS3, Bootstrap, and JavaScript builds.
+                                </p>
+                            </div>
                         </div>
-                        <h3 class="text-xl font-bold text-white">Junior Frontend & WordPress Developer</h3>
-                        <p class="text-sm text-purple-400 font-medium mb-3">Web Studio</p>
-                        <p class="text-slate-300 text-sm leading-relaxed">
-                            Started professional journey building responsive landing pages, fixing CSS/JS cross-browser issues, customizing WordPress themes, and managing website migrations and SEO setups.
-                        </p>
+
+                        <!-- Role 3 -->
+                        <div class="timeline-node mb-0">
+                            <div class="glass-card p-4">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                    <span class="badge rounded-pill font-mono px-3 py-2" style="background:rgba(16,185,129,0.16); color:#6ee7b7; border:1px solid rgba(16,185,129,0.3);">
+                                        2022 – 2023
+                                    </span>
+                                    <span class="small font-mono" style="color: var(--text-muted);">Frontend Foundation</span>
+                                </div>
+                                <h3 class="h5 fw-bold text-white mb-1">Junior Web Designer & WordPress Developer</h3>
+                                <p class="small mb-2" style="color:#34d399;">Web Studio</p>
+                                <p class="small mb-0" style="color:#cbd5e1; line-height: 1.65;">
+                                    Built responsive landing pages, customized WordPress themes, fixed cross-browser CSS/jQuery issues, and handled on-page technical SEO and site migrations.
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -494,157 +1010,115 @@
     </section>
 
     <!-- ==========================================================================
-         PROJECTS SHOWCASE SECTION
+         CONTACT SECTION (CONNECTED TO dkdesigner20@gmail.com)
          ========================================================================== -->
-    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto">
-            <div class="reveal text-center max-w-3xl mx-auto mb-10">
-                <span class="font-mono text-cyan-400 text-sm tracking-wider uppercase">// Selected Work</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Featured Projects</h2>
-                <p class="text-slate-400 mt-3">Filter through my Shopify stores, WordPress websites, and custom frontend builds.</p>
+    <section id="contact" class="py-5">
+        <div class="container py-4">
+            <div class="text-center mb-5 reveal-item">
+                <span class="font-mono text-uppercase small" style="color:#22d3ee; letter-spacing: 2px;">// Let's Connect</span>
+                <h2 class="display-6 fw-bold mt-2">Start Your Next Website Project</h2>
+                <p class="mx-auto" style="color: var(--text-muted); max-width: 600px;">
+                    Looking for a reliable WordPress, Shopify, Webflow, or Frontend Developer? Send a message directly to my inbox.
+                </p>
             </div>
 
-            <!-- Interactive Filter Buttons -->
-            <div class="reveal flex flex-wrap items-center justify-center gap-3 mb-12" id="project-filters">
-                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg shadow-cyan-500/25 transition-all">
-                    All Projects
-                </button>
-                <button data-filter="shopify" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold glass-card text-slate-300 hover:text-white transition-all">
-                    Shopify
-                </button>
-                <button data-filter="wordpress" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold glass-card text-slate-300 hover:text-white transition-all">
-                    WordPress
-                </button>
-                <button data-filter="frontend" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold glass-card text-slate-300 hover:text-white transition-all">
-                    Frontend / Webflow
-                </button>
-            </div>
+            <div class="row g-4">
+                <!-- Contact Details Card -->
+                <div class="col-lg-5 reveal-item">
+                    <div class="glass-card p-4 p-md-5 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <h3 class="h4 fw-bold text-white mb-3">Direct Contact</h3>
+                            <p class="small mb-4" style="color: var(--text-muted); line-height: 1.7;">
+                                Click any contact card below to copy instantly, or fill out the inquiry form to reach <strong class="text-white">dkdesigner20@gmail.com</strong>.
+                            </p>
 
-            <!-- Projects Grid -->
-            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                <!-- Rendered via JS -->
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================================================
-         CONTACT SECTION
-         ========================================================================== -->
-    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-6xl mx-auto">
-            <div class="reveal text-center max-w-3xl mx-auto mb-14">
-                <span class="font-mono text-cyan-400 text-sm tracking-wider uppercase">// Get In Touch</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Let's Build Something Amazing Together</h2>
-                <p class="text-slate-400 mt-3">Need a Shopify store, WordPress site, or custom frontend work? Drop me a message!</p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                <!-- Contact Info Card -->
-                <div class="reveal lg:col-span-5 glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between space-y-8">
-                    <div class="space-y-6">
-                        <h3 class="text-2xl font-bold text-white">Contact Information</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed">
-                            I'm available for freelance projects, agency collaborations, and full-time web development opportunities. Click any detail below to copy it instantly.
-                        </p>
-
-                        <!-- Copyable Email -->
-                        <div class="space-y-4">
-                            <button type="button" onclick="copyToClipboard('dkdesigner20@gmail.com', 'Email address')" class="w-full text-left p-4 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-cyan-500/50 transition-all flex items-center justify-between group">
-                                <div class="flex items-center gap-3.5">
-                                    <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
+                            <!-- Copy Email Box -->
+                            <div class="p-3 rounded-4 mb-3 d-flex align-items-center justify-content-between" style="background: rgba(9,13,22,0.75); border: 1px solid rgba(255,255,255,0.09); cursor: pointer;" onclick="copyText('dkdesigner20@gmail.com', 'Email address')">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="rounded-3 d-flex align-items-center justify-content-center" style="width:42px; height:42px; background:rgba(6,182,212,0.15); color:#22d3ee;">
                                         <i class="fa-solid fa-envelope"></i>
                                     </div>
                                     <div>
-                                        <p class="text-xs text-slate-400">Email Me (Click to copy)</p>
-                                        <p class="text-sm font-semibold text-white">dkdesigner20@gmail.com</p>
+                                        <div class="small" style="color: var(--text-muted); font-size:0.75rem;">Email (Click to Copy)</div>
+                                        <div class="fw-semibold text-white small">dkdesigner20@gmail.com</div>
                                     </div>
                                 </div>
-                                <i class="fa-regular fa-copy text-slate-500 group-hover:text-cyan-400 transition-colors"></i>
-                            </button>
+                                <i class="fa-regular fa-copy text-secondary"></i>
+                            </div>
 
-                            <!-- Copyable Phone / WhatsApp -->
-                            <button type="button" onclick="copyToClipboard('+91 98765 43210', 'Phone number')" class="w-full text-left p-4 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/50 transition-all flex items-center justify-between group">
-                                <div class="flex items-center gap-3.5">
-                                    <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center">
-                                        <i class="fa-brands fa-whatsapp text-lg"></i>
-                                    </div>
-                                    <div>
-                                        <p class="text-xs text-slate-400">Phone / WhatsApp (Edit in HTML)</p>
-                                        <p class="text-sm font-semibold text-white">+91 98765 43210</p>
-                                    </div>
-                                </div>
-                                <i class="fa-regular fa-copy text-slate-500 group-hover:text-indigo-400 transition-colors"></i>
-                            </button>
-
-                            <!-- Location -->
-                            <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 flex items-center gap-3.5">
-                                <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center">
+                            <!-- Location Box -->
+                            <div class="p-3 rounded-4 mb-3 d-flex align-items-center gap-3" style="background: rgba(9,13,22,0.75); border: 1px solid rgba(255,255,255,0.09);">
+                                <div class="rounded-3 d-flex align-items-center justify-content-center" style="width:42px; height:42px; background:rgba(99,102,241,0.15); color:#818cf8;">
                                     <i class="fa-solid fa-location-dot"></i>
                                 </div>
                                 <div>
-                                    <p class="text-xs text-slate-400">Location</p>
-                                    <p class="text-sm font-semibold text-white">India (Remote Worldwide)</p>
+                                    <div class="small" style="color: var(--text-muted); font-size:0.75rem;">Availability</div>
+                                    <div class="fw-semibold text-white small">India & Remote Worldwide</div>
+                                </div>
+                            </div>
+
+                            <!-- Featured Live Links Quick List -->
+                            <div class="p-3 rounded-4" style="background: rgba(9,13,22,0.75); border: 1px solid rgba(255,255,255,0.09);">
+                                <div class="small font-mono mb-2" style="color:#22d3ee; font-size:0.75rem;">RECENT LIVE LAUNCHES</div>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a href="https://www.oldsoles.com.au/" target="_blank" rel="noopener noreferrer" class="tech-tag text-decoration-none">oldsoles.com.au</a>
+                                    <a href="https://pixelwave.tech" target="_blank" rel="noopener noreferrer" class="tech-tag text-decoration-none">pixelwave.tech</a>
+                                    <a href="https://esaitech.com/" target="_blank" rel="noopener noreferrer" class="tech-tag text-decoration-none">esaitech.com</a>
+                                    <a href="https://dnatureusa.com/" target="_blank" rel="noopener noreferrer" class="tech-tag text-decoration-none">dnatureusa.com</a>
+                                    <a href="https://sonshinebarn.com" target="_blank" rel="noopener noreferrer" class="tech-tag text-decoration-none">sonshinebarn.com</a>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Social Links -->
-                    <div>
-                        <p class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-3">Connect With Me</p>
-                        <div class="flex items-center gap-3">
-                            <a href="#contact" aria-label="GitHub" class="w-11 h-11 rounded-xl glass-card flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:-translate-y-1 transition-all">
-                                <i class="fa-brands fa-github text-lg"></i>
-                            </a>
-                            <a href="#contact" aria-label="LinkedIn" class="w-11 h-11 rounded-xl glass-card flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:-translate-y-1 transition-all">
-                                <i class="fa-brands fa-linkedin-in text-lg"></i>
-                            </a>
-                            <a href="#contact" aria-label="Instagram" class="w-11 h-11 rounded-xl glass-card flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:-translate-y-1 transition-all">
-                                <i class="fa-brands fa-instagram text-lg"></i>
-                            </a>
+                        <div class="pt-4 mt-4 border-top d-flex align-items-center justify-content-between" style="border-color: rgba(255,255,255,0.08) !important;">
+                            <span class="small font-mono" style="color: var(--text-muted);">Response time: &lt; 24 hrs</span>
+                            <div class="d-flex gap-2">
+                                <a href="#projects" class="slider-nav-btn" style="width:38px; height:38px;" title="Live Portfolio"><i class="fa-solid fa-briefcase small"></i></a>
+                                <a href="#home" class="slider-nav-btn" style="width:38px; height:38px;" title="Back to Top"><i class="fa-solid fa-arrow-up small"></i></a>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Interactive Contact Form -->
-                <div class="reveal lg:col-span-7 glass-card rounded-3xl p-7 sm:p-8">
-                    <form id="contact-form" action="https://formsubmit.co/dkdesigner20@gmail.com" method="POST" class="space-y-5">
-                        <!-- FormSubmit Configuration Fields -->
-                        <input type="hidden" name="_subject" value="New Portfolio Inquiry for Dinesh Kumar!">
-                        <input type="hidden" name="_captcha" value="false">
-                        <input type="hidden" name="_template" value="table">
+                <!-- Contact Form Card -->
+                <div class="col-lg-7 reveal-item">
+                    <div class="glass-card p-4 p-md-5 h-100">
+                        <form id="contactForm" action="https://formsubmit.co/dkdesigner20@gmail.com" method="POST">
+                            <input type="hidden" name="_subject" value="New Website Inquiry for Dinesh Kumar!">
+                            <input type="hidden" name="_captcha" value="false">
+                            <input type="hidden" name="_template" value="table">
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div>
-                                <label for="name" class="block text-sm font-medium text-slate-300 mb-2">Your Name</label>
-                                <input type="text" id="name" name="name" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700/80 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="senderName" class="form-label small fw-semibold text-light">Your Name</label>
+                                    <input type="text" class="form-control form-control-dark" id="senderName" name="name" placeholder="Enter your name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="senderEmail" class="form-label small fw-semibold text-light">Email Address</label>
+                                    <input type="email" class="form-control form-control-dark" id="senderEmail" name="email" placeholder="you@example.com" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="projectPlatform" class="form-label small fw-semibold text-light">Website Platform / Service</label>
+                                    <select class="form-select form-select-dark" id="projectPlatform" name="service">
+                                        <option value="Shopify Store Development">Shopify Store Development & Customization</option>
+                                        <option value="WordPress / WooCommerce Website">WordPress / WooCommerce Website</option>
+                                        <option value="Webflow / Other CMS">Webflow / Custom CMS Platform</option>
+                                        <option value="HTML5 / CSS3 / Bootstrap / jQuery">Frontend UI (HTML5 / CSS3 / Bootstrap / jQuery)</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="projectMessage" class="form-label small fw-semibold text-light">Project Details</label>
+                                    <textarea class="form-control form-control-dark" id="projectMessage" name="message" rows="4" placeholder="Tell me about your project goals, reference links, or timeline..." required></textarea>
+                                </div>
+                                <div class="col-12 pt-2">
+                                    <button type="submit" id="formSubmitBtn" class="btn-brand w-100 justify-content-center py-3">
+                                        <span id="submitLabel">Send Message to Dinesh</span>
+                                        <i class="fa-solid fa-paper-plane"></i>
+                                    </button>
+                                </div>
                             </div>
-                            <div>
-                                <label for="email" class="block text-sm font-medium text-slate-300 mb-2">Your Email</label>
-                                <input type="email" id="email" name="email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700/80 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="service" class="block text-sm font-medium text-slate-300 mb-2">Project Type</label>
-                            <select id="service" name="service" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700/80 text-white focus:outline-none focus:border-cyan-400 transition-colors">
-                                <option value="Shopify Store Development">Shopify Store Development</option>
-                                <option value="WordPress Website">WordPress Website / WooCommerce</option>
-                                <option value="Webflow / Custom CMS">Webflow / Other CMS Platform</option>
-                                <option value="Frontend HTML/CSS/JS">Frontend Development (HTML/CSS/JS/jQuery)</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label for="message" class="block text-sm font-medium text-slate-300 mb-2">Project Details</label>
-                            <textarea id="message" name="message" rows="4" required placeholder="Tell me about your website requirements, timeline, and goals..." class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700/80 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors"></textarea>
-                        </div>
-
-                        <button type="submit" id="submit-btn" class="w-full py-3.5 px-6 rounded-xl font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/45 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
-                            <span id="submit-btn-text">Send Message</span>
-                            <i class="fa-solid fa-paper-plane"></i>
-                        </button>
-                    </form>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
@@ -653,374 +1127,535 @@
     <!-- ==========================================================================
          FOOTER
          ========================================================================== -->
-    <footer class="border-t border-slate-800/80 py-8 px-4 sm:px-6 lg:px-8 text-center">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p class="text-slate-400 text-sm">
-                &copy; <span id="current-year"></span> <strong class="text-white">Dinesh Kumar</strong>. All rights reserved.
+    <footer class="py-4 mt-4 border-top" style="border-color: rgba(255,255,255,0.08) !important;">
+        <div class="container d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2 text-center">
+            <p class="mb-0 small" style="color: var(--text-muted);">
+                &copy; <span id="footerYear"></span> <strong class="text-white">Dinesh Kumar</strong>. Crafted with HTML5, CSS3, Bootstrap 5 & jQuery.
             </p>
-            <button type="button" onclick="copyToClipboard('dkdesigner20@gmail.com', 'Email address')" class="text-slate-400 hover:text-cyan-400 text-xs font-mono transition-colors">
+            <span class="font-mono small" style="color:#22d3ee; cursor:pointer;" onclick="copyText('dkdesigner20@gmail.com', 'Email')">
                 dkdesigner20@gmail.com
-            </button>
+            </span>
         </div>
     </footer>
 
     <!-- ==========================================================================
-         PROJECT PREVIEW MODAL
+         BOOTSTRAP MODAL FOR PROJECT QUICK-VIEW
          ========================================================================== -->
-    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-        <div class="glass-card max-w-xl w-full rounded-3xl p-6 sm:p-8 relative border border-cyan-500/30 animate-[fadeIn_0.25s_ease-out]">
-            <button id="close-modal-btn" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-800/80 text-slate-300 hover:text-white flex items-center justify-center">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div id="modal-content"></div>
-        </div>
-    </div>
-
-    <!-- ==========================================================================
-         CUSTOM TOAST NOTIFICATION (Replaces alert())
-         ========================================================================== -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
-        <div class="glass-card px-5 py-3.5 rounded-2xl border border-cyan-500/40 flex items-center gap-3 shadow-2xl">
-            <div class="w-8 h-8 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
-                <i class="fa-solid fa-check"></i>
+    <div class="modal fade" id="projectDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content glass-card border-info" style="background: #0f172a; color: #f8fafc;">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <h5 class="modal-title fw-bold" id="modalProjectTitle">Project Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4" id="modalProjectBody">
+                    <!-- Dynamic content -->
+                </div>
             </div>
-            <p id="toast-message" class="text-sm font-medium text-white"></p>
         </div>
     </div>
 
+    <!-- Custom Toast Notification -->
+    <div id="liveToast" class="custom-toast">
+        <i class="fa-solid fa-circle-check fs-5" style="color:#22d3ee;"></i>
+        <span id="liveToastText" class="small fw-medium"></span>
+    </div>
+
     <!-- ==========================================================================
-         JAVASCRIPT LOGIC (Typing Effect, Scroll Reveal, Dynamic Data, Modals)
+         SCRIPTS: JQUERY, BOOTSTRAP 5 BUNDLE & SLICK CAROUSEL
          ========================================================================== -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
     <script>
-        // 1. Set Current Year in Footer
-        document.getElementById('current-year').textContent = new Date().getFullYear();
+        $(document).ready(function () {
+            // 1. Current Year
+            $('#footerYear').text(new Date().getFullYear());
 
-        // 2. Navbar Blur on Scroll & Mobile Menu Toggle
-        const navbar = document.getElementById('navbar');
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 30) {
-                navbar.classList.add('bg-[#0a0f1c]/85', 'backdrop-blur-lg', 'border-slate-800/80', 'shadow-lg');
-            } else {
-                navbar.classList.remove('bg-[#0a0f1c]/85', 'backdrop-blur-lg', 'border-slate-800/80', 'shadow-lg');
-            }
-        });
-
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
-
-        // 3. Typing Animation in Hero Section
-        const roles = [
-            "Web Developer",
-            "Shopify Specialist",
-            "WordPress Expert",
-            "Frontend & CMS Developer"
-        ];
-        let roleIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        const typingEl = document.getElementById('typing-text');
-
-        function typeEffect() {
-            const currentRole = roles[roleIndex];
-            if (isDeleting) {
-                typingEl.textContent = currentRole.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                typingEl.textContent = currentRole.substring(0, charIndex + 1);
-                charIndex++;
+            // 2. Profile Image Safety Fallback Check (Ensures image never shows broken icon)
+            const heroImg = document.getElementById('heroProfileImg');
+            if (heroImg) {
+                heroImg.addEventListener('error', function () {
+                    this.src = 'https://placehold.co/420x480/101726/22d3ee?text=Dinesh+Kumar';
+                });
             }
 
-            let speed = isDeleting ? 45 : 90;
+            // 3. Navbar Scroll Styling & Auto-Close Mobile Nav
+            $(window).on('scroll', function () {
+                if ($(this).scrollTop() > 35) {
+                    $('#mainNavbar').addClass('scrolled');
+                } else {
+                    $('#mainNavbar').removeClass('scrolled');
+                }
+            });
 
-            if (!isDeleting && charIndex === currentRole.length) {
-                speed = 1800; // Pause at full word
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                roleIndex = (roleIndex + 1) % roles.length;
-                speed = 350;
+            $('.navbar-nav .nav-link').on('click', function () {
+                const navCollapse = document.getElementById('navbarNav');
+                if (navCollapse && navCollapse.classList.contains('show')) {
+                    bootstrap.Collapse.getInstance(navCollapse).hide();
+                }
+            });
+
+            // 4. Typing Animation in Hero
+            const titles = [
+                "WordPress & Shopify Developer",
+                "Frontend & Bootstrap Specialist",
+                "Webflow & Custom CMS Expert",
+                "HTML5, CSS3 & jQuery Developer"
+            ];
+            let tIdx = 0;
+            let cIdx = 0;
+            let deleting = false;
+
+            function runTyping() {
+                const current = titles[tIdx];
+                if (deleting) {
+                    cIdx--;
+                    $('#typedRole').text(current.substring(0, cIdx));
+                } else {
+                    cIdx++;
+                    $('#typedRole').text(current.substring(0, cIdx));
+                }
+
+                let delay = deleting ? 45 : 85;
+                if (!deleting && cIdx === current.length) {
+                    delay = 1800;
+                    deleting = true;
+                } else if (deleting && cIdx === 0) {
+                    deleting = false;
+                    tIdx = (tIdx + 1) % titles.length;
+                    delay = 350;
+                }
+                setTimeout(runTyping, delay);
             }
+            runTyping();
 
-            setTimeout(typeEffect, speed);
-        }
-        typeEffect();
+            // 5. Skills Data & Slick Slider Initialization
+            const skillsList = [
+                {
+                    name: "HTML5 & Semantic UI",
+                    percent: 96,
+                    exp: "3+ Years",
+                    icon: "fa-brands fa-html5",
+                    color: "#fb923c",
+                    bg: "rgba(251, 146, 60, 0.15)",
+                    desc: "Clean, accessible, SEO-ready page architecture and landing pages."
+                },
+                {
+                    name: "CSS3 & Bootstrap 5",
+                    percent: 95,
+                    exp: "3+ Years",
+                    icon: "fa-brands fa-bootstrap",
+                    color: "#38bdf8",
+                    bg: "rgba(56, 189, 248, 0.15)",
+                    desc: "Responsive grids, glassmorphism, keyframe animations & mobile-first layouts."
+                },
+                {
+                    name: "JavaScript (ES6+)",
+                    percent: 88,
+                    exp: "3 Years",
+                    icon: "fa-brands fa-js",
+                    color: "#facc15",
+                    bg: "rgba(250, 204, 21, 0.15)",
+                    desc: "Interactive filtering, AJAX carts, dynamic calculators & DOM logic."
+                },
+                {
+                    name: "jQuery & Sliders",
+                    percent: 92,
+                    exp: "3+ Years",
+                    icon: "fa-solid fa-code",
+                    color: "#22d3ee",
+                    bg: "rgba(34, 211, 238, 0.15)",
+                    desc: "Slick Carousel, Owl Carousel, custom tabs, smooth scroll & UI effects."
+                },
+                {
+                    name: "Shopify & Liquid",
+                    percent: 95,
+                    exp: "3+ Years",
+                    icon: "fa-brands fa-shopify",
+                    color: "#34d399",
+                    bg: "rgba(52, 211, 153, 0.15)",
+                    desc: "Custom Liquid sections, theme setups, product variants & CRO optimization."
+                },
+                {
+                    name: "WordPress & WooCommerce",
+                    percent: 96,
+                    exp: "3+ Years",
+                    icon: "fa-brands fa-wordpress",
+                    color: "#818cf8",
+                    bg: "rgba(129, 140, 248, 0.15)",
+                    desc: "Elementor Pro, Divi, custom themes, speed tuning & e-commerce stores."
+                },
+                {
+                    name: "Webflow & Visual CMS",
+                    percent: 87,
+                    exp: "2+ Years",
+                    icon: "fa-solid fa-layer-group",
+                    color: "#c084fc",
+                    bg: "rgba(192, 132, 252, 0.15)",
+                    desc: "Dynamic CMS collections, custom interactions & pixel-accurate builds."
+                },
+                {
+                    name: "All Extra CMS Platforms",
+                    percent: 90,
+                    exp: "3 Years",
+                    icon: "fa-solid fa-cubes",
+                    color: "#f472b6",
+                    bg: "rgba(244, 114, 182, 0.15)",
+                    desc: "Wix, Squarespace, BigCommerce & custom admin dashboard integrations."
+                }
+            ];
 
-        // 4. Skills Data & Dynamic Rendering
-        const skillsData = [
-            { name: "HTML5", level: 96, icon: "fa-brands fa-html5", color: "text-orange-400", bar: "from-orange-500 to-amber-400", desc: "Semantic, SEO-friendly markup" },
-            { name: "CSS3 & Tailwind", level: 94, icon: "fa-brands fa-css3-alt", color: "text-sky-400", bar: "from-sky-500 to-cyan-400", desc: "Responsive layouts & animations" },
-            { name: "JavaScript (ES6+)", level: 88, icon: "fa-brands fa-js", color: "text-yellow-400", bar: "from-yellow-500 to-amber-300", desc: "Dynamic DOM & interactive UI" },
-            { name: "jQuery", level: 90, icon: "fa-solid fa-code", color: "text-blue-400", bar: "from-blue-500 to-cyan-400", desc: "Legacy & rapid DOM scripting" },
-            { name: "Shopify", level: 95, icon: "fa-brands fa-shopify", color: "text-emerald-400", bar: "from-emerald-500 to-teal-400", desc: "Liquid, custom themes & apps" },
-            { name: "WordPress", level: 96, icon: "fa-brands fa-wordpress", color: "text-indigo-400", bar: "from-indigo-500 to-sky-400", desc: "Elementor, WooCommerce & custom" },
-            { name: "Webflow", level: 86, icon: "fa-solid fa-layer-group", color: "text-purple-400", bar: "from-purple-500 to-pink-400", desc: "Visual interactions & CMS collections" },
-            { name: "Other CMS Platforms", level: 90, icon: "fa-solid fa-cubes", color: "text-cyan-400", bar: "from-cyan-500 to-indigo-400", desc: "Wix, Squarespace & custom panels" }
-        ];
-
-        const skillsGrid = document.getElementById('skills-grid');
-        skillsData.forEach(skill => {
-            const card = document.createElement('div');
-            card.className = 'reveal glass-card rounded-2xl p-5 hover:-translate-y-1.5 group';
-            card.innerHTML = `
-                <div class="flex items-center justify-between mb-4">
-                    <div class="w-11 h-11 rounded-xl bg-slate-800/90 flex items-center justify-center ${skill.color} text-2xl group-hover:scale-110 transition-transform">
-                        <i class="${skill.icon}"></i>
-                    </div>
-                    <span class="font-mono text-sm font-bold text-slate-300">${skill.level}%</span>
-                </div>
-                <h3 class="font-bold text-white text-lg">${skill.name}</h3>
-                <p class="text-xs text-slate-400 mt-1 mb-4">${skill.desc}</p>
-                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-                    <div class="h-full rounded-full bg-gradient-to-r ${skill.bar} transition-all duration-1000" style="width: ${skill.level}%"></div>
-                </div>
-            `;
-            skillsGrid.appendChild(card);
-        });
-
-        // 5. Projects Data & Filter Logic
-        const projectsData = [
-            {
-                title: "LuxeWear Fashion Store",
-                category: "shopify",
-                badge: "Shopify E-Commerce",
-                gradient: "from-emerald-500/20 via-teal-500/10 to-slate-900",
-                icon: "fa-brands fa-shopify text-emerald-400",
-                summary: "Custom Shopify storefront featuring AJAX slide-out cart, size-guide modal, and fast mobile checkout.",
-                tech: ["Shopify", "Liquid", "JavaScript", "CSS3"],
-                highlights: [
-                    "Custom product filtering & variant swatches built with JavaScript",
-                    "Achieved 92+ mobile speed score by optimizing Liquid & lazy-loading assets",
-                    "Integrated upsell drawer increasing average order value"
-                ]
-            },
-            {
-                title: "PrimeEstate Realty Portal",
-                category: "wordpress",
-                badge: "WordPress & Elementor",
-                gradient: "from-sky-500/20 via-indigo-500/10 to-slate-900",
-                icon: "fa-brands fa-wordpress text-sky-400",
-                summary: "Dynamic real estate listing website with custom post types, advanced search filters, and lead capture.",
-                tech: ["WordPress", "Elementor Pro", "jQuery", "PHP"],
-                highlights: [
-                    "Custom property search filter powered by jQuery & AJAX",
-                    "Fully editable client dashboard with custom fields",
-                    "SEO-structured schema markup and fast page transitions"
-                ]
-            },
-            {
-                title: "NovaSaaS Agency Website",
-                category: "frontend",
-                badge: "Webflow & Interactive UI",
-                gradient: "from-purple-500/20 via-pink-500/10 to-slate-900",
-                icon: "fa-solid fa-layer-group text-purple-400",
-                summary: "Modern SaaS marketing website with smooth scroll animations, interactive pricing toggles, and CMS blog.",
-                tech: ["Webflow", "HTML5", "CSS3", "JavaScript"],
-                highlights: [
-                    "Interactive monthly/yearly pricing calculator using vanilla JS",
-                    "Smooth micro-interactions and responsive grid architecture",
-                    "Dynamic CMS collections for case studies and team members"
-                ]
-            },
-            {
-                title: "OrganicGlow Skincare",
-                category: "shopify",
-                badge: "Shopify Plus Theme",
-                gradient: "from-cyan-500/20 via-emerald-500/10 to-slate-900",
-                icon: "fa-brands fa-shopify text-cyan-400",
-                summary: "Clean beauty brand store with subscription bundles, ingredient tabs, and custom review sections.",
-                tech: ["Shopify", "HTML5", "jQuery", "CSS3"],
-                highlights: [
-                    "Custom bundle builder section written in Liquid & jQuery",
-                    "Mobile-first sticky Add-to-Cart bar for higher conversions",
-                    "Seamless Klaviyo & subscription widget integration"
-                ]
-            },
-            {
-                title: "MedCare Clinic & Booking",
-                category: "wordpress",
-                badge: "WordPress / WooCommerce",
-                gradient: "from-indigo-500/20 via-blue-500/10 to-slate-900",
-                icon: "fa-brands fa-wordpress text-indigo-400",
-                summary: "Multi-doctor healthcare website with online appointment scheduling and service directories.",
-                tech: ["WordPress", "WooCommerce", "CSS3", "JavaScript"],
-                highlights: [
-                    "Streamlined 3-step appointment booking flow",
-                    "Accessible high-contrast typography and responsive tables",
-                    "Automated email confirmations & calendar sync"
-                ]
-            },
-            {
-                title: "PulseFit Interactive Landing",
-                category: "frontend",
-                badge: "HTML5 / CSS3 / jQuery",
-                gradient: "from-amber-500/20 via-orange-500/10 to-slate-900",
-                icon: "fa-solid fa-bolt text-amber-400",
-                summary: "High-energy fitness club landing page with BMI calculator, class schedule tabs, and smooth animations.",
-                tech: ["HTML5", "CSS3", "JavaScript", "jQuery"],
-                highlights: [
-                    "Built interactive BMI & calorie calculator in JavaScript",
-                    "Filterable weekly workout timetable using jQuery",
-                    "100% responsive across mobile, tablet, and desktop screens"
-                ]
-            }
-        ];
-
-        const projectsGrid = document.getElementById('projects-grid');
-
-        function renderProjects(filter = 'all') {
-            projectsGrid.innerHTML = '';
-            const filtered = filter === 'all' ? projectsData : projectsData.filter(p => p.category === filter);
-
-            filtered.forEach((project, idx) => {
-                const card = document.createElement('div');
-                card.className = 'glass-card rounded-3xl overflow-hidden flex flex-col justify-between group hover:-translate-y-1.5 transition-all';
-                card.innerHTML = `
+            const $skillsSlider = $('#skillsSlider');
+            skillsList.forEach(skill => {
+                $skillsSlider.append(`
                     <div>
-                        <div class="h-44 bg-gradient-to-br ${project.gradient} p-6 flex flex-col justify-between border-b border-slate-800/80 relative overflow-hidden">
-                            <div class="flex items-center justify-between z-10">
-                                <span class="px-3 py-1 rounded-full text-xs font-mono bg-slate-900/80 text-slate-200 border border-slate-700/70">
-                                    ${project.badge}
+                        <div class="glass-card p-4 h-100">
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="rounded-3 d-flex align-items-center justify-content-center" style="width:48px; height:48px; background:${skill.bg}; color:${skill.color}; font-size:1.45rem;">
+                                    <i class="${skill.icon}"></i>
+                                </div>
+                                <span class="badge rounded-pill font-mono" style="background:rgba(255,255,255,0.07); color:#cbd5e1;">
+                                    ${skill.exp}
                                 </span>
-                                <div class="w-10 h-10 rounded-xl bg-slate-900/80 flex items-center justify-center text-xl">
-                                    <i class="${project.icon}"></i>
+                            </div>
+                            <h3 class="h5 fw-bold text-white mb-1">${skill.name}</h3>
+                            <p class="small mb-3" style="color: var(--text-muted); min-height: 42px;">${skill.desc}</p>
+                            <div class="d-flex justify-content-between small font-mono mb-1">
+                                <span style="color:#94a3b8;">Proficiency</span>
+                                <span style="color:#22d3ee;">${skill.percent}%</span>
+                            </div>
+                            <div class="skill-progress-track">
+                                <div class="skill-progress-fill" style="width:${skill.percent}%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                `);
+            });
+
+            $skillsSlider.slick({
+                slidesToShow: 4,
+                slidesToScroll: 1,
+                autoplay: true,
+                autoplaySpeed: 2800,
+                arrows: false,
+                dots: true,
+                responsive: [
+                    { breakpoint: 1200, settings: { slidesToShow: 3 } },
+                    { breakpoint: 992, settings: { slidesToShow: 2 } },
+                    { breakpoint: 576, settings: { slidesToShow: 1 } }
+                ]
+            });
+
+            $('#skillsPrev').on('click', () => $skillsSlider.slick('slickPrev'));
+            $('#skillsNext').on('click', () => $skillsSlider.slick('slickNext'));
+
+            // 6. Featured Live Projects Data (Including all 5 User Links)
+            const liveProjects = [
+                {
+                    title: "Old Soles Australia",
+                    domain: "oldsoles.com.au",
+                    url: "https://www.oldsoles.com.au/",
+                    category: "shopify",
+                    platform: "Shopify E-Commerce",
+                    gradient: "linear-gradient(135deg, rgba(16,185,129,0.28), rgba(6,182,212,0.12))",
+                    icon: "fa-brands fa-shopify",
+                    iconColor: "#34d399",
+                    summary: "International Australian footwear brand e-commerce store with responsive product collections, size filtering, and smooth checkout UX.",
+                    tech: ["Shopify", "Liquid", "CSS3", "JavaScript"],
+                    highlights: [
+                        "Customized responsive collection grids and product variant selectors",
+                        "Mobile-first shopping navigation and fast-loading product galleries",
+                        "Conversion-focused cart & international storefront experience"
+                    ]
+                },
+                {
+                    title: "PixelWave Tech",
+                    domain: "pixelwave.tech",
+                    url: "https://pixelwave.tech",
+                    category: "frontend",
+                    platform: "Modern Tech & Agency UI",
+                    gradient: "linear-gradient(135deg, rgba(99,102,241,0.32), rgba(168,85,247,0.14))",
+                    icon: "fa-solid fa-wand-magic-sparkles",
+                    iconColor: "#a5b4fc",
+                    summary: "Sleek technology & digital solutions website engineered with modern UI animations, interactive sections, and responsive grids.",
+                    tech: ["HTML5", "CSS3", "JavaScript", "Webflow / UI"],
+                    highlights: [
+                        "High-contrast modern dark/tech aesthetic with smooth motion effects",
+                        "Fully responsive service showcases and interactive call-to-actions",
+                        "Optimized asset loading for snappy cross-device performance"
+                    ]
+                },
+                {
+                    title: "EsaiTech Enterprise Store",
+                    domain: "esaitech.com",
+                    url: "https://esaitech.com/",
+                    category: "shopify",
+                    platform: "IT Hardware E-Commerce",
+                    gradient: "linear-gradient(135deg, rgba(6,182,212,0.3), rgba(59,130,246,0.14))",
+                    icon: "fa-solid fa-server",
+                    iconColor: "#22d3ee",
+                    summary: "Large-scale enterprise IT hardware & networking e-commerce storefront designed for fast catalog browsing and B2B/B2C orders.",
+                    tech: ["E-Commerce CMS", "HTML5", "jQuery", "CSS3"],
+                    highlights: [
+                        "Structured multi-category navigation for thousands of hardware SKUs",
+                        "Clean product specification layouts and quick-quote/cart flows",
+                        "Responsive desktop & mobile search usability enhancements"
+                    ]
+                },
+                {
+                    title: "D-Nature USA",
+                    domain: "dnatureusa.com",
+                    url: "https://dnatureusa.com/",
+                    category: "shopify",
+                    platform: "Health & Wellness Store",
+                    gradient: "linear-gradient(135deg, rgba(52,211,153,0.28), rgba(250,204,21,0.12))",
+                    icon: "fa-solid fa-leaf",
+                    iconColor: "#6ee7b7",
+                    summary: "US-based natural health & wellness e-commerce website featuring clean product storytelling, trust badges, and mobile checkout.",
+                    tech: ["Shopify", "Custom Sections", "CSS3", "jQuery"],
+                    highlights: [
+                        "Custom product benefit highlights and ingredient storytelling blocks",
+                        "Responsive banner sliders and mobile-optimized product pages",
+                        "Streamlined checkout experience built to maximize conversions"
+                    ]
+                },
+                {
+                    title: "Sonshine Barn",
+                    domain: "sonshinebarn.com",
+                    url: "https://sonshinebarn.com",
+                    category: "wordpress",
+                    platform: "WordPress / Brand Website",
+                    gradient: "linear-gradient(135deg, rgba(245,158,11,0.28), rgba(236,72,153,0.12))",
+                    icon: "fa-brands fa-wordpress",
+                    iconColor: "#fbbf24",
+                    summary: "Warm, inviting custom brand & venue website built on WordPress with visual photo galleries, event info, and mobile responsiveness.",
+                    tech: ["WordPress", "Custom Theme", "Bootstrap", "jQuery"],
+                    highlights: [
+                        "Custom visual layout tailored to brand identity and storytelling",
+                        "Interactive photo galleries and easy-to-manage CMS content blocks",
+                        "Fast loading times and seamless mobile/tablet adaptability"
+                    ]
+                },
+                {
+                    title: "Custom Multi-CMS Agency Portal",
+                    domain: "dkdesigner.dev",
+                    url: "#contact",
+                    category: "wordpress",
+                    platform: "WordPress & Webflow Solution",
+                    gradient: "linear-gradient(135deg, rgba(139,92,246,0.28), rgba(6,182,212,0.14))",
+                    icon: "fa-solid fa-layer-group",
+                    iconColor: "#c084fc",
+                    summary: "Bespoke corporate & WooCommerce solution combining custom Elementor templates, jQuery sliders, and technical SEO architecture.",
+                    tech: ["WordPress", "WooCommerce", "Bootstrap 5", "jQuery"],
+                    highlights: [
+                        "Reusable custom page builder blocks for effortless client editing",
+                        "Interactive sliders, lead-capture forms, and schema optimization",
+                        "95+ Google PageSpeed performance optimization"
+                    ]
+                }
+            ];
+
+            const $projectsSlider = $('#projectsSlider');
+
+            function buildProjectsSlider(filterCategory) {
+                if ($projectsSlider.hasClass('slick-initialized')) {
+                    $projectsSlider.slick('unslick');
+                }
+                $projectsSlider.empty();
+
+                const filtered = filterCategory === 'all'
+                    ? liveProjects
+                    : liveProjects.filter(item => item.category === filterCategory);
+
+                filtered.forEach(proj => {
+                    const origIndex = liveProjects.indexOf(proj);
+                    const isExternal = proj.url.startsWith('http');
+                    const targetAttr = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
+
+                    $projectsSlider.append(`
+                        <div>
+                            <div class="glass-card overflow-hidden h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <!-- Browser Mockup Preview Header -->
+                                    <div class="browser-preview">
+                                        <div class="browser-topbar">
+                                            <div class="browser-dots">
+                                                <span style="background:#ef4444;"></span>
+                                                <span style="background:#f59e0b;"></span>
+                                                <span style="background:#10b981;"></span>
+                                            </div>
+                                            <a href="${proj.url}" ${targetAttr} class="browser-url-bar text-decoration-none" title="${proj.url}">
+                                                <i class="fa-solid fa-lock me-1" style="font-size:0.62rem; color:#10b981;"></i>${proj.domain}
+                                            </a>
+                                        </div>
+
+                                        <div class="project-banner-visual" style="background: ${proj.gradient};">
+                                            <div class="d-flex align-items-center justify-content-between">
+                                                <span class="badge rounded-pill font-mono" style="background:rgba(9,13,22,0.75); border:1px solid rgba(255,255,255,0.12); color:#e2e8f0;">
+                                                    ${proj.platform}
+                                                </span>
+                                                <div class="rounded-3 d-flex align-items-center justify-content-center" style="width:40px; height:40px; background:rgba(9,13,22,0.75); color:${proj.iconColor}; font-size:1.2rem;">
+                                                    <i class="${proj.icon}"></i>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h3 class="h5 fw-bold text-white mb-0">${proj.title}</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Card Body -->
+                                    <div class="p-4">
+                                        <p class="small mb-3" style="color: var(--text-muted); line-height: 1.65;">
+                                            ${proj.summary}
+                                        </p>
+                                        <div class="d-flex flex-wrap gap-1 mb-2">
+                                            ${proj.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card Action Buttons -->
+                                <div class="px-4 pb-4 pt-1 d-flex gap-2">
+                                    <a href="${proj.url}" ${targetAttr} class="btn-brand flex-grow-1 justify-content-center py-2 px-3 small">
+                                        <span>Visit Live Site</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square small"></i>
+                                    </a>
+                                    <button type="button" class="btn-glass py-2 px-3 small" onclick="openProjectDetails(${origIndex})" title="View Project Highlights">
+                                        <i class="fa-solid fa-circle-info"></i>
+                                    </button>
                                 </div>
                             </div>
-                            <h3 class="text-xl font-bold text-white z-10 group-hover:text-cyan-300 transition-colors">
-                                ${project.title}
-                            </h3>
                         </div>
-                        <div class="p-6">
-                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                                ${project.summary}
-                            </p>
-                            <div class="flex flex-wrap gap-2">
-                                ${project.tech.map(t => `<span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800/80 text-cyan-300">${t}</span>`).join('')}
-                            </div>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6 pt-2">
-                        <button onclick="openProjectModal(${projectsData.indexOf(project)})" class="w-full py-2.5 px-4 rounded-xl bg-slate-800/90 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-indigo-600 text-sm font-semibold text-white transition-all flex items-center justify-center gap-2">
-                            <span>View Case Study</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                        </button>
-                    </div>
-                `;
-                projectsGrid.appendChild(card);
-            });
-        }
-        renderProjects('all');
-
-        // Filter Button Click Handlers
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.filter-btn').forEach(b => {
-                    b.classList.remove('active', 'bg-gradient-to-r', 'from-cyan-500', 'to-indigo-600', 'text-white', 'shadow-lg', 'shadow-cyan-500/25');
-                    b.classList.add('glass-card', 'text-slate-300');
+                    `);
                 });
-                btn.classList.add('active', 'bg-gradient-to-r', 'from-cyan-500', 'to-indigo-600', 'text-white', 'shadow-lg', 'shadow-cyan-500/25');
-                btn.classList.remove('glass-card', 'text-slate-300');
-                renderProjects(btn.dataset.filter);
+
+                $projectsSlider.slick({
+                    slidesToShow: 3,
+                    slidesToScroll: 1,
+                    autoplay: true,
+                    autoplaySpeed: 3400,
+                    arrows: false,
+                    dots: true,
+                    responsive: [
+                        { breakpoint: 992, settings: { slidesToShow: 2 } },
+                        { breakpoint: 768, settings: { slidesToShow: 1 } }
+                    ]
+                });
+            }
+
+            buildProjectsSlider('all');
+
+            $('#projectsPrev').on('click', () => $projectsSlider.slick('slickPrev'));
+            $('#projectsNext').on('click', () => $projectsSlider.slick('slickNext'));
+
+            // Filter Pills Click Handler
+            $('#projectFilterBar .filter-pill').on('click', function () {
+                $('#projectFilterBar .filter-pill').removeClass('active');
+                $(this).addClass('active');
+                buildProjectsSlider($(this).data('filter'));
             });
-        });
 
-        // 6. Project Details Modal
-        const modal = document.getElementById('project-modal');
-        const modalContent = document.getElementById('modal-content');
-        const closeModalBtn = document.getElementById('close-modal-btn');
+            // 7. Project Quick-View Modal Function
+            window.openProjectDetails = function (index) {
+                const p = liveProjects[index];
+                const isExternal = p.url.startsWith('http');
+                const targetAttr = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
 
-        window.openProjectModal = function(index) {
-            const p = projectsData[index];
-            modalContent.innerHTML = `
-                <span class="px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                    ${p.badge}
-                </span>
-                <h3 class="text-2xl font-extrabold text-white mt-3">${p.title}</h3>
-                <p class="text-slate-300 text-sm leading-relaxed mt-3">${p.summary}</p>
-                
-                <div class="mt-5">
-                    <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2.5">Key Deliverables & Highlights</h4>
-                    <ul class="space-y-2">
-                        ${p.highlights.map(item => `
-                            <li class="flex items-start gap-2.5 text-sm text-slate-200">
-                                <i class="fa-solid fa-circle-check text-cyan-400 mt-1 text-xs"></i>
-                                <span>${item}</span>
+                $('#modalProjectTitle').text(p.title);
+                $('#modalProjectBody').html(`
+                    <div class="mb-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                        <span class="badge rounded-pill font-mono px-3 py-2" style="background:rgba(6,182,212,0.15); color:#67e8f9; border:1px solid rgba(6,182,212,0.3);">
+                            ${p.platform}
+                        </span>
+                        <span class="font-mono small" style="color:#94a3b8;">${p.domain}</span>
+                    </div>
+                    <p style="color:#cbd5e1; line-height:1.7;">${p.summary}</p>
+                    <h6 class="font-mono text-uppercase small mt-4 mb-3" style="color:#22d3ee;">Key Development Highlights</h6>
+                    <ul class="list-unstyled mb-4">
+                        ${p.highlights.map(h => `
+                            <li class="d-flex align-items-start gap-2 mb-2 small text-light">
+                                <i class="fa-solid fa-circle-check mt-1" style="color:#10b981;"></i>
+                                <span>${h}</span>
                             </li>
                         `).join('')}
                     </ul>
-                </div>
-
-                <div class="mt-6 pt-5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex flex-wrap gap-1.5">
-                        ${p.tech.map(t => `<span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800 text-indigo-300">${t}</span>`).join('')}
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-3 border-top border-secondary border-opacity-25">
+                        <div class="d-flex flex-wrap gap-1">
+                            ${p.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+                        </div>
+                        <a href="${p.url}" ${targetAttr} class="btn-brand py-2 px-4 small">
+                            <span>Open Live Website</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square small"></i>
+                        </a>
                     </div>
-                    <a href="#contact" onclick="closeModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">
-                        Request Similar Site
-                    </a>
-                </div>
-            `;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        };
-        // 8. Contact Form Submission Handler (FormSubmit AJAX with Standard POST Fallback)
-        const contactForm = document.getElementById('contact-form');
-        const submitBtn = document.getElementById('submit-btn');
-        const submitBtnText = document.getElementById('submit-btn-text');
+                `);
 
-        contactForm.addEventListener('submit', async function(e) {
-            e.preventDefault();
-            const form = this;
-            const senderName = document.getElementById('name').value.trim();
-            const formData = new FormData(form);
+                const modalEl = new bootstrap.Modal(document.getElementById('projectDetailModal'));
+                modalEl.show();
+            };
 
-            submitBtn.disabled = true;
-            submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
-            submitBtnText.textContent = 'Sending...';
+            // 8. Toast & Clipboard Copy Utility
+            window.showToastMsg = function (msg) {
+                $('#liveToastText').text(msg);
+                $('#liveToast').addClass('show');
+                setTimeout(() => $('#liveToast').removeClass('show'), 3600);
+            };
 
-            try {
-                const response = await fetch('https://formsubmit.co/ajax/dkdesigner20@gmail.com', {
-                    method: 'POST',
-                    headers: {
-                        'Accept': 'application/json'
-                    },
-                    body: formData
-                });
+            window.copyText = function (text, label) {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = text;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToastMsg(`${label} copied: ${text}`);
+            };
 
-                const result = await response.json();
-                if (response.ok || result.success) {
-                    showToast(`Thanks ${senderName}! Message sent to dkdesigner20@gmail.com.`);
-                    form.reset();
-                } else {
-                    // Fallback to standard HTML POST if AJAX encounters an activation/CORS check
+            // 9. Contact Form Submission to dkdesigner20@gmail.com
+            $('#contactForm').on('submit', async function (e) {
+                e.preventDefault();
+                const form = this;
+                const sender = $('#senderName').val().trim();
+                const formData = new FormData(form);
+
+                $('#formSubmitBtn').prop('disabled', true).css('opacity', '0.75');
+                $('#submitLabel').text('Sending Message...');
+
+                try {
+                    const res = await fetch('https://formsubmit.co/ajax/dkdesigner20@gmail.com', {
+                        method: 'POST',
+                        headers: { 'Accept': 'application/json' },
+                        body: formData
+                    });
+                    const data = await res.json();
+                    if (res.ok || data.success) {
+                        showToastMsg(`Thank you ${sender}! Your message was sent to dkdesigner20@gmail.com.`);
+                        form.reset();
+                    } else {
+                        form.submit();
+                    }
+                } catch (err) {
                     form.submit();
-                }
-            } catch (error) {
-                // Smooth fallback to standard FormSubmit POST endpoint
-                form.submit();
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
-                submitBtnText.textContent = 'Send Message';
-            }
-        });
-
-        // 9. Scroll Reveal Observer
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
+                } finally {
+                    $('#formSubmitBtn').prop('disabled', false).css('opacity', '1');
+                    $('#submitLabel').text('Send Message to Dinesh');
                 }
             });
-        }, { threshold: 0.12 });
 
-        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+            // 10. Scroll Reveal Animation via IntersectionObserver
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
+        });
     </script>
 </body>
 </html>
