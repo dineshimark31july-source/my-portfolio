@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 420">
+  <rect width="1400" height="420" fill="#e7eeee"/>
+  <g fill="#f8f8f3" stroke="#c8d4d1" stroke-width="2">
+    <path d="M0 20h260v110H0zM310 15h220v125H310zM580 10h230v120H580zM880 15h240v110H880zM1180 5h220v125h-220z"/>
+    <path d="M20 250h230v130H20zM290 260h250v130H290zM570 250h240v140H570zM850 250h240v130H850zM1140 260h240v130h-240z"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="26">
+    <path d="M-20 190 1420 175M260-20l35 460M550-20l30 460M830-20l25 460M1110-20l35 460"/>
+  </g>
+  <g fill="none" stroke="#c7c4a4" stroke-width="3">
+    <path d="M-20 200 1420 185M260-20l35 460M550-20l30 460M830-20l25 460M1110-20l35 460"/>
+  </g>
+  <path d="M0 320 1400 100" fill="none" stroke="#a9cdb5" stroke-width="12"/>
+  <path d="M0 320 1400 100" fill="none" stroke="#fff" stroke-width="4"/>
+  <g fill="#b61f2d"><path d="M730 115c-24 0-42 18-42 42 0 33 42 75 42 75s42-42 42-75c0-24-18-42-42-42z"/><circle cx="730" cy="157" r="13" fill="#fff"/></g>
+  <text x="770" y="160" fill="#4a5555" font-family="Arial,sans-serif" font-size="24">Wichita, Kansas</text>
+</svg>

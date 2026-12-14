@@ -1,1708 +1,201 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dinesh Kumar | WordPress, Shopify & Frontend Web Developer</title>
-
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Google Fonts: Plus Jakarta Sans & Fira Code -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Slick Carousel CSS -->
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
-
-    <style>
-        /* ==========================================================================
-           1. ROOT VARIABLES & BASE TYPOGRAPHY
-           ========================================================================== */
-        :root {
-            --bg-primary: #090d16;
-            --bg-secondary: #101726;
-            --bg-card: rgba(20, 29, 47, 0.72);
-            --border-glass: rgba(255, 255, 255, 0.09);
-            --accent-cyan: #06b6d4;
-            --accent-indigo: #6366f1;
-            --accent-emerald: #10b981;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --gradient-brand: linear-gradient(135deg, #06b6d4 0%, #6366f1 100%);
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-primary);
-            color: var(--text-main);
-            overflow-x: hidden;
-            position: relative;
-            background-image: radial-gradient(rgba(99, 102, 241, 0.14) 1px, transparent 1px);
-            background-size: 30px 30px;
-        }
-
-        .font-mono {
-            font-family: 'Fira Code', monospace;
-        }
-
-        .text-gradient {
-            background: linear-gradient(135deg, #22d3ee 0%, #818cf8 50%, #34d399 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* ==========================================================================
-           2. AMBIENT FLOATING ORBS & KEYFRAME ANIMATIONS
-           ========================================================================== */
-        .ambient-orb {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(95px);
-            z-index: -1;
-            pointer-events: none;
-            animation: orbDrift 14s ease-in-out infinite alternate;
-        }
-        .orb-1 {
-            width: 380px;
-            height: 380px;
-            background: rgba(6, 182, 212, 0.18);
-            top: -80px;
-            left: -80px;
-        }
-        .orb-2 {
-            width: 440px;
-            height: 440px;
-            background: rgba(99, 102, 241, 0.18);
-            top: 35%;
-            right: -110px;
-            animation-delay: 3s;
-        }
-        .orb-3 {
-            width: 360px;
-            height: 360px;
-            background: rgba(16, 185, 129, 0.12);
-            bottom: -80px;
-            left: 25%;
-            animation-delay: 6s;
-        }
-
-        @keyframes orbDrift {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(40px, -35px) scale(1.1); }
-        }
-
-        @keyframes floatHero {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-14px); }
-        }
-
-        @keyframes spinGlow {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        @keyframes pulseBadge {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-7px); }
-        }
-
-        @keyframes blinkCursor {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        /* ==========================================================================
-           3. GLASSMORPHISM CARDS & BUTTONS
-           ========================================================================== */
-        .glass-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid var(--border-glass);
-            border-radius: 22px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-        }
-
-        .glass-card:hover {
-            transform: translateY(-6px);
-            border-color: rgba(6, 182, 212, 0.45);
-            box-shadow: 0 18px 42px rgba(6, 182, 212, 0.18);
-        }
-
-        .btn-brand {
-            background: var(--gradient-brand);
-            color: #ffffff;
-            font-weight: 600;
-            border: none;
-            border-radius: 12px;
-            padding: 12px 26px;
-            box-shadow: 0 8px 24px rgba(6, 182, 212, 0.28);
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-        }
-
-        .btn-brand:hover {
-            color: #ffffff;
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(99, 102, 241, 0.42);
-        }
-
-        .btn-glass {
-            background: rgba(255, 255, 255, 0.05);
-            color: #e2e8f0;
-            font-weight: 600;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 12px;
-            padding: 12px 26px;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-        }
-
-        .btn-glass:hover {
-            color: #22d3ee;
-            border-color: #22d3ee;
-            background: rgba(6, 182, 212, 0.08);
-            transform: translateY(-2px);
-        }
-
-        /* ==========================================================================
-           4. NAVBAR STYLING
-           ========================================================================== */
-        .navbar-custom {
-            padding: 16px 0;
-            transition: all 0.35s ease;
-            border-bottom: 1px solid transparent;
-        }
-
-        .navbar-custom.scrolled {
-            background: rgba(9, 13, 22, 0.88);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom-color: rgba(255, 255, 255, 0.08);
-            padding: 11px 0;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-        }
-
-        .brand-badge {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background: var(--gradient-brand);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Fira Code', monospace;
-            font-weight: 700;
-            color: #fff;
-            font-size: 1.05rem;
-            box-shadow: 0 6px 18px rgba(6, 182, 212, 0.32);
-        }
-
-        .navbar-custom .nav-link {
-            color: #cbd5e1;
-            font-weight: 500;
-            font-size: 0.95rem;
-            padding: 8px 15px !important;
-            transition: color 0.25s ease;
-        }
-
-        .navbar-custom .nav-link:hover,
-        .navbar-custom .nav-link.active {
-            color: #22d3ee;
-        }
-
-        .navbar-toggler {
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            padding: 8px 12px;
-            border-radius: 10px;
-        }
-
-        .navbar-toggler:focus {
-            box-shadow: none;
-        }
-
-        /* ==========================================================================
-           5. HERO SECTION & PROFILE IMAGE FRAME
-           ========================================================================== */
-        .hero-section {
-            min-height: 100vh;
-            padding-top: 115px;
-            padding-bottom: 70px;
-            display: flex;
-            align-items: center;
-        }
-
-        .hero-left-col {
-            text-align: left;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-        }
-
-        .hero-desc {
-            color: var(--text-muted);
-            font-size: 1.08rem;
-            line-height: 1.75;
-            max-width: 620px;
-            margin-left: 0 !important;
-            margin-right: 0 !important;
-            padding-left: 0 !important;
-            text-align: left !important;
-        }
-
-        .hero-btns {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: flex-start !important;
-            align-items: center;
-            gap: 14px;
-            width: 100%;
-            margin-left: 0 !important;
-            padding-left: 0 !important;
-        }
-
-        .hero-stats-row {
-            width: 100%;
-            max-width: 520px;
-            margin-left: 0 !important;
-            margin-right: 0 !important;
-            padding-left: 0 !important;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            text-align: left !important;
-        }
-
-        .hero-stat-item {
-            text-align: left !important;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start !important;
-            padding-left: 0 !important;
-        }
-
-        .status-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 18px;
-            border-radius: 50px;
-            background: rgba(6, 182, 212, 0.1);
-            border: 1px solid rgba(6, 182, 212, 0.3);
-            color: #67e8f9;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        .status-dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background-color: #10b981;
-            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
-        }
-
-        .typing-cursor {
-            display: inline-block;
-            width: 3px;
-            height: 1.15em;
-            background: #22d3ee;
-            margin-left: 5px;
-            vertical-align: middle;
-            animation: blinkCursor 0.8s infinite;
-        }
-
-        /* Animated Profile Photo Frame */
-        .hero-photo-wrapper {
-            position: relative;
-            max-width: 350px;
-            margin: 0 auto;
-            animation: floatHero 5.5s ease-in-out infinite;
-        }
-
-        .photo-glow-border {
-            position: relative;
-            padding: 4px;
-            border-radius: 28px;
-            overflow: hidden;
-            box-shadow: 0 22px 55px rgba(6, 182, 212, 0.25);
-        }
-
-        .photo-glow-border::before {
-            content: "";
-            position: absolute;
-            inset: -50%;
-            background: conic-gradient(from 0deg, #06b6d4, #6366f1, #10b981, #ec4899, #06b6d4);
-            animation: spinGlow 7s linear infinite;
-            z-index: 0;
-        }
-
-        .photo-inner-box {
-            position: relative;
-            z-index: 1;
-            background: #0d1424;
-            padding: 10px;
-            border-radius: 24px;
-        }
-
-        .profile-img-container {
-            position: relative;
-            width: 100%;
-            height: 400px;
-            border-radius: 18px;
-            overflow: hidden;
-            background: #172033;
-        }
-
-        .profile-img-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top center;
-            display: block;
-            transition: transform 0.6s ease;
-        }
-
-        .hero-photo-wrapper:hover .profile-img-container img {
-            transform: scale(1.04);
-        }
-
-        .photo-caption-overlay {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            padding: 28px 16px 14px;
-            background: linear-gradient(to top, rgba(9, 13, 22, 0.95) 15%, rgba(9, 13, 22, 0.4) 70%, transparent 100%);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .floating-skill-chip {
-            position: absolute;
-            z-index: 3;
-            background: rgba(15, 23, 42, 0.88);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 16px;
-            padding: 10px 14px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-            animation: pulseBadge 4s ease-in-out infinite;
-        }
-
-        .chip-shopify {
-            top: 28px;
-            left: -24px;
-        }
-
-        .chip-wordpress {
-            bottom: 58px;
-            right: -24px;
-            animation-delay: 1.8s;
-        }
-
-        @media (max-width: 575.98px) {
-            .chip-shopify { left: -8px; top: 16px; padding: 8px 11px; }
-            .chip-wordpress { right: -8px; bottom: 48px; padding: 8px 11px; }
-            .profile-img-container { height: 360px; }
-        }
-
-        /* ==========================================================================
-           6. SLICK SLIDER CUSTOMIZATION (SKILLS & FEATURED SITES)
-           ========================================================================== */
-        .slick-slide {
-            padding: 10px 12px;
-        }
-
-        .slick-dots {
-            bottom: -36px;
-        }
-
-        .slick-dots li button:before {
-            color: #64748b;
-            font-size: 10px;
-            opacity: 0.6;
-        }
-
-        .slick-dots li.slick-active button:before {
-            color: #22d3ee;
-            opacity: 1;
-        }
-
-        .slider-nav-btn {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: #f8fafc;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.25s ease;
-            cursor: pointer;
-        }
-
-        .slider-nav-btn:hover {
-            background: var(--gradient-brand);
-            border-color: transparent;
-            color: #fff;
-            transform: translateY(-2px);
-        }
-
-        /* Skill Progress Bar */
-        .skill-progress-track {
-            width: 100%;
-            height: 8px;
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 99px;
-            overflow: hidden;
-        }
-
-        .skill-progress-fill {
-            height: 100%;
-            border-radius: 99px;
-            background: var(--gradient-brand);
-        }
-
-        /* ==========================================================================
-           7. LIVE PORTFOLIO SHOWCASE CARDS & FILTER TABS
-           ========================================================================== */
-        .filter-pill {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: #cbd5e1;
-            padding: 9px 20px;
-            border-radius: 12px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: all 0.25s ease;
-            cursor: pointer;
-        }
-
-        .filter-pill:hover {
-            color: #fff;
-            border-color: rgba(6, 182, 212, 0.45);
-        }
-
-        .filter-pill.active {
-            background: var(--gradient-brand);
-            color: #fff;
-            border-color: transparent;
-            box-shadow: 0 8px 20px rgba(6, 182, 212, 0.3);
-        }
-
-        /* Browser Mockup Header inside Project Cards */
-        .browser-preview {
-            border-radius: 16px 16px 0 0;
-            overflow: hidden;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            position: relative;
-        }
-
-        .browser-topbar {
-            background: rgba(9, 13, 22, 0.85);
-            padding: 9px 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .browser-dots span {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            margin-right: 4px;
-        }
-
-        .browser-url-bar {
-            background: rgba(255, 255, 255, 0.06);
-            border-radius: 6px;
-            padding: 2px 10px;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.72rem;
-            color: #94a3b8;
-            max-width: 195px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .project-banner-visual {
-            height: 155px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-        }
-
-        .tech-tag {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 8px;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.74rem;
-            background: rgba(6, 182, 212, 0.12);
-            color: #67e8f9;
-            border: 1px solid rgba(6, 182, 212, 0.22);
-        }
-
-        /* ==========================================================================
-           8. EXPERIENCE TIMELINE & FORM INPUTS
-           ========================================================================== */
-        .timeline-wrapper {
-            position: relative;
-            padding-left: 32px;
-            border-left: 2px solid rgba(99, 102, 241, 0.35);
-        }
-
-        .timeline-node {
-            position: relative;
-            margin-bottom: 28px;
-        }
-
-        .timeline-node::before {
-            content: "";
-            position: absolute;
-            left: -40px;
-            top: 22px;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: #22d3ee;
-            box-shadow: 0 0 0 5px rgba(34, 211, 238, 0.2);
-        }
-
-        .form-control-dark,
-        .form-select-dark {
-            background-color: rgba(9, 13, 22, 0.75);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: #f8fafc;
-            border-radius: 12px;
-            padding: 12px 16px;
-        }
-
-        .form-control-dark::placeholder {
-            color: #64748b;
-        }
-
-        .form-control-dark:focus,
-        .form-select-dark:focus {
-            background-color: rgba(9, 13, 22, 0.95);
-            border-color: #22d3ee;
-            color: #ffffff;
-            box-shadow: 0 0 0 0.2rem rgba(34, 211, 238, 0.18);
-        }
-
-        /* Scroll Reveal Utility */
-        .reveal-item {
-            opacity: 0;
-            transform: translateY(28px);
-            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .reveal-item.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Custom Toast Alert */
-        .custom-toast {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            z-index: 1080;
-            background: rgba(15, 23, 42, 0.95);
-            border: 1px solid rgba(34, 211, 238, 0.45);
-            color: #fff;
-            padding: 14px 20px;
-            border-radius: 14px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            transform: translateY(120px);
-            opacity: 0;
-            transition: all 0.35s ease;
-            pointer-events: none;
-        }
-
-        .custom-toast.show {
-            transform: translateY(0);
-            opacity: 1;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bolden's Painting Co.</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="topbar">
+    <span>📍 4518 S Greenwood Rd, Ste 2, Wichita, KS 67216</span>
+    <span>⏱ 09:00 AM - 06:00 PM</span>
+    <span>Follow Us: <b>f</b></span>
+  </div>
 
-    <!-- Ambient Background Glow Orbs -->
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="ambient-orb orb-3"></div>
-
-    <!-- ==========================================================================
-         NAVIGATION BAR (BOOTSTRAP 5)
-         ========================================================================== -->
-    <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark fixed-top navbar-custom">
-        <div class="container">
-            <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="#home">
-                <span class="brand-badge">DK</span>
-                <span class="fw-bold fs-4 text-white">Dinesh<span style="color:#22d3ee;">.dev</span></span>
-            </a>
-
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
-                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#skills">Skills Slider</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#projects">Live Projects</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
-                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
-                        <a class="btn-brand py-2 px-4" href="#contact">
-                            <span>Hire Me</span>
-                            <i class="fa-solid fa-arrow-right small"></i>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </div>
+  <header class="header">
+    <a class="brand" href="#">
+      <span class="brand-mark">BOLDEN'S</span>
+      <span class="brand-sub">PAINTING CO.</span>
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a href="#">Home</a><a href="#services">Our Services⌄</a><a href="#about">About</a>
+      <a href="#gallery">Gallery</a><a href="#faq">FAQ</a>
     </nav>
-
-    <!-- ==========================================================================
-         HERO SECTION
-         ========================================================================== -->
-    <section id="home" class="hero-section">
-        <div class="container">
-            <div class="row align-items-center gy-5">
-                <!-- Left Intro Column (Strictly Left-Aligned) -->
-                <div class="col-lg-7 hero-left-col">
-                    <div class="status-pill mb-4">
-                        <span class="status-dot"></span>
-                        <span>Available for Freelance & Full-Time Projects</span>
-                    </div>
-
-                    <h1 class="display-4 fw-extrabold mb-3" style="line-height: 1.15;">
-                        Hi, I'm <span class="text-gradient">Dinesh Kumar</span>
-                    </h1>
-
-                    <div class="fs-3 fw-bold font-mono mb-4" style="min-height: 44px; color: #e2e8f0;">
-                        <span style="color: #22d3ee;">&gt;</span>
-                        <span id="typedRole"></span><span class="typing-cursor"></span>
-                    </div>
-
-                    <p class="lead mb-4 hero-desc">
-                        Creative & detail-oriented Web Developer with <strong class="text-white">3+ years of experience</strong> building high-converting <strong style="color:#34d399;">Shopify e-commerce stores</strong>, custom <strong style="color:#38bdf8;">WordPress websites</strong>, <strong style="color:#a78bfa;">Webflow</strong> builds, and responsive interfaces using <strong class="text-white">HTML5, CSS3, Bootstrap, JavaScript & jQuery</strong>.
-                    </p>
-
-                    <div class="hero-btns mb-5">
-                        <a href="#projects" class="btn-brand">
-                            <i class="fa-solid fa-globe"></i>
-                            <span>View Live Websites</span>
-                        </a>
-                        <a href="#contact" class="btn-glass">
-                            <i class="fa-regular fa-paper-plane" style="color:#22d3ee;"></i>
-                            <span>Let's Work Together</span>
-                        </a>
-                    </div>
-
-                    <!-- Key Metrics Row (Strictly Left-Aligned) -->
-                    <div class="row g-3 pt-4 hero-stats-row">
-                        <div class="col-4 hero-stat-item">
-                            <h3 class="fw-extrabold mb-1 text-white">3+</h3>
-                            <small style="color: var(--text-muted);">Years Exp.</small>
-                        </div>
-                        <div class="col-4 hero-stat-item">
-                            <h3 class="fw-extrabold mb-1" style="color:#22d3ee;">50+</h3>
-                            <small style="color: var(--text-muted);">Live Sites</small>
-                        </div>
-                        <div class="col-4 hero-stat-item">
-                            <h3 class="fw-extrabold mb-1" style="color:#818cf8;">100%</h3>
-                            <small style="color: var(--text-muted);">Responsive</small>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Profile Image Column -->
-                <div class="col-lg-5">
-                    <div class="hero-photo-wrapper">
-                        <!-- Floating Shopify Badge -->
-                        <div class="floating-skill-chip chip-shopify">
-                            <div class="rounded-3 d-flex align-items-center justify-content-center" style="width:36px; height:36px; background: rgba(16,185,129,0.18); color:#34d399;">
-                                <i class="fa-brands fa-shopify fs-5"></i>
-                            </div>
-                            <div class="text-start">
-                                <div class="fw-bold text-white" style="font-size:0.8rem;">Shopify Expert</div>
-                                <div style="font-size:0.68rem; color:#94a3b8;">Liquid & Stores</div>
-                            </div>
-                        </div>
-
-                        <!-- Main Profile Photo Card -->
-                        <div class="photo-glow-border">
-                            <div class="photo-inner-box">
-                                <div class="profile-img-container">
-                                    <!-- Save your uploaded photo as "profile.jpg" in the same folder as index.html before pushing to GitHub -->
-                                    <img
-                                        id="heroProfileImg"
-                                        src="profile.jpg"
-                                        alt="Dinesh Kumar - Web Developer"
-                                        onerror="this.onerror=null; this.src='https://placehold.co/420x480/101726/22d3ee?text=Dinesh+Kumar';"
-                                    >
-                                    <div class="photo-caption-overlay">
-                                        <div>
-                                            <div class="fw-bold text-white" style="font-size: 0.95rem;">Dinesh Kumar</div>
-                                            <div class="font-mono" style="font-size: 0.75rem; color:#22d3ee;">WordPress & Shopify Dev</div>
-                                        </div>
-                                        <span class="badge rounded-pill font-mono" style="background: rgba(6,182,212,0.2); border: 1px solid rgba(6,182,212,0.4); color:#67e8f9;">
-                                            3+ Yrs
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Floating WordPress Badge -->
-                        <div class="floating-skill-chip chip-wordpress">
-                            <div class="rounded-3 d-flex align-items-center justify-content-center" style="width:36px; height:36px; background: rgba(56,189,248,0.18); color:#38bdf8;">
-                                <i class="fa-brands fa-wordpress fs-5"></i>
-                            </div>
-                            <div class="text-start">
-                                <div class="fw-bold text-white" style="font-size:0.8rem;">WordPress & CMS</div>
-                                <div style="font-size:0.68rem; color:#94a3b8;">Webflow & Custom</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================================================
-         ABOUT & SERVICES SECTION
-         ========================================================================== -->
-    <section id="about" class="py-5">
-        <div class="container py-4">
-            <div class="text-center mb-5 reveal-item">
-                <span class="font-mono text-uppercase small" style="color:#22d3ee; letter-spacing: 2px;">// About & Expertise</span>
-                <h2 class="display-6 fw-bold mt-2">Crafting High-Performing Websites Across All CMS</h2>
-            </div>
-
-            <div class="row g-4 align-items-stretch">
-                <!-- Left About Card with Mini Profile Photo -->
-                <div class="col-lg-6 reveal-item">
-                    <div class="glass-card p-4 p-md-5 h-100 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex align-items-center gap-3 mb-4">
-                                <img
-                                    src="profile.jpg"
-                                    alt="Dinesh Kumar"
-                                    class="rounded-circle border border-2 border-info"
-                                    style="width: 68px; height: 68px; object-fit: cover; object-position: top center;"
-                                    onerror="this.onerror=null; this.src='https://placehold.co/150x150/111827/22d3ee?text=DK';"
-                                >
-                                <div>
-                                    <h3 class="h4 fw-bold mb-1 text-white">Dinesh Kumar</h3>
-                                    <p class="mb-0 font-mono small" style="color:#22d3ee;">Full-Stack CMS & Frontend Web Developer</p>
-                                </div>
-                            </div>
-
-                            <p style="color: #cbd5e1; line-height: 1.75;">
-                                With <strong class="text-white">3+ years of real-world agency and freelance experience</strong>, I help brands, startups, and e-commerce businesses launch fast, visually engaging, and conversion-focused websites.
-                            </p>
-                            <p style="color: var(--text-muted); line-height: 1.75;">
-                                From international Shopify stores like <strong class="text-white">Old Soles Australia</strong> and <strong class="text-white">D-Nature USA</strong> to enterprise catalogs like <strong class="text-white">EsaiTech</strong> and modern agency sites like <strong class="text-white">PixelWave Tech</strong>, I combine clean <strong class="text-white">HTML5, CSS3, Bootstrap, JavaScript & jQuery</strong> with powerful CMS ecosystems.
-                            </p>
-                        </div>
-
-                        <div class="row g-3 pt-3 mt-3 border-top" style="border-color: rgba(255,255,255,0.08) !important;">
-                            <div class="col-sm-6 d-flex align-items-center gap-2">
-                                <i class="fa-solid fa-circle-check" style="color:#10b981;"></i>
-                                <span class="small text-white fw-medium">Pixel-Perfect Figma to Code</span>
-                            </div>
-                            <div class="col-sm-6 d-flex align-items-center gap-2">
-                                <i class="fa-solid fa-circle-check" style="color:#10b981;"></i>
-                                <span class="small text-white fw-medium">Core Web Vitals Speed Tuning</span>
-                            </div>
-                            <div class="col-sm-6 d-flex align-items-center gap-2">
-                                <i class="fa-solid fa-circle-check" style="color:#10b981;"></i>
-                                <span class="small text-white fw-medium">Custom Shopify & WP Themes</span>
-                            </div>
-                            <div class="col-sm-6 d-flex align-items-center gap-2">
-                                <i class="fa-solid fa-circle-check" style="color:#10b981;"></i>
-                                <span class="small text-white fw-medium">Multi-CMS & Webflow Builds</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right 2x2 Service Cards -->
-                <div class="col-lg-6 reveal-item">
-                    <div class="row g-3 h-100">
-                        <div class="col-sm-6">
-                            <div class="glass-card p-4 h-100">
-                                <div class="rounded-3 d-inline-flex align-items-center justify-content-center mb-3" style="width:48px; height:48px; background:rgba(16,185,129,0.15); color:#34d399;">
-                                    <i class="fa-brands fa-shopify fs-4"></i>
-                                </div>
-                                <h4 class="h5 fw-bold text-white">Shopify Stores</h4>
-                                <p class="small mb-0" style="color: var(--text-muted); line-height: 1.65;">
-                                    Custom Liquid sections, AJAX slide carts, collection filters, theme customization & speed optimization.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="col-sm-6">
-                            <div class="glass-card p-4 h-100">
-                                <div class="rounded-3 d-inline-flex align-items-center justify-content-center mb-3" style="width:48px; height:48px; background:rgba(56,189,248,0.15); color:#38bdf8;">
-                                    <i class="fa-brands fa-wordpress fs-4"></i>
-                                </div>
-                                <h4 class="h5 fw-bold text-white">WordPress & Woo</h4>
-                                <p class="small mb-0" style="color: var(--text-muted); line-height: 1.65;">
-                                    Elementor Pro, Divi, ACF custom post types, WooCommerce shops, and secure custom WordPress builds.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="col-sm-6">
-                            <div class="glass-card p-4 h-100">
-                                <div class="rounded-3 d-inline-flex align-items-center justify-content-center mb-3" style="width:48px; height:48px; background:rgba(168,85,247,0.15); color:#c084fc;">
-                                    <i class="fa-solid fa-layer-group fs-4"></i>
-                                </div>
-                                <h4 class="h5 fw-bold text-white">Webflow & All CMS</h4>
-                                <p class="small mb-0" style="color: var(--text-muted); line-height: 1.65;">
-                                    Interactive Webflow animations, dynamic CMS collections, Wix Studio, Squarespace & custom portals.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="col-sm-6">
-                            <div class="glass-card p-4 h-100">
-                                <div class="rounded-3 d-inline-flex align-items-center justify-content-center mb-3" style="width:48px; height:48px; background:rgba(245,158,11,0.15); color:#fbbf24;">
-                                    <i class="fa-solid fa-code fs-4"></i>
-                                </div>
-                                <h4 class="h5 fw-bold text-white">Frontend & jQuery</h4>
-                                <p class="small mb-0" style="color: var(--text-muted); line-height: 1.65;">
-                                    Clean HTML5, CSS3, Bootstrap 5, JavaScript ES6, jQuery sliders, modals & responsive UI engineering.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================================================
-         INTERACTIVE SKILLS SLIDER SECTION (SLICK CAROUSEL)
-         ========================================================================== -->
-    <section id="skills" class="py-5">
-        <div class="container py-4">
-            <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between mb-4 reveal-item">
-                <div>
-                    <span class="font-mono text-uppercase small" style="color:#22d3ee; letter-spacing: 2px;">// Technical Arsenal</span>
-                    <h2 class="display-6 fw-bold mt-2 mb-1">Core Skills & CMS Technologies</h2>
-                    <p class="mb-0" style="color: var(--text-muted);">Swipe or use arrows to explore my frontend and CMS proficiency.</p>
-                </div>
-                <!-- Custom Slick Slider Arrows -->
-                <div class="d-flex gap-2 mt-3 mt-md-0">
-                    <button type="button" class="slider-nav-btn" id="skillsPrev" aria-label="Previous Skill">
-                        <i class="fa-solid fa-chevron-left"></i>
-                    </button>
-                    <button type="button" class="slider-nav-btn" id="skillsNext" aria-label="Next Skill">
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Slick Carousel Container for Skills -->
-            <div id="skillsSlider" class="pb-4 reveal-item">
-                <!-- Populated dynamically via jQuery -->
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================================================
-         FEATURED LIVE PROJECTS SLIDER & PORTFOLIO SHOWCASE
-         ========================================================================== -->
-    <section id="projects" class="py-5">
-        <div class="container py-4">
-            <div class="text-center mb-4 reveal-item">
-                <span class="font-mono text-uppercase small" style="color:#22d3ee; letter-spacing: 2px;">// Live Client & Agency Work</span>
-                <h2 class="display-6 fw-bold mt-2">Featured Websites & Portfolio</h2>
-                <p class="mx-auto" style="color: var(--text-muted); max-width: 650px;">
-                    Explore live e-commerce stores, enterprise catalogs, and custom brand websites I've built and worked on. Click any project to inspect details or visit the live URL.
-                </p>
-            </div>
-
-            <!-- Category Filter Pills + Carousel Controls -->
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 reveal-item">
-                <div class="d-flex flex-wrap gap-2" id="projectFilterBar">
-                    <button type="button" class="filter-pill active" data-filter="all">All Projects (6)</button>
-                    <button type="button" class="filter-pill" data-filter="shopify">Shopify / E-Commerce</button>
-                    <button type="button" class="filter-pill" data-filter="wordpress">WordPress & CMS</button>
-                    <button type="button" class="filter-pill" data-filter="frontend">Webflow / Frontend UI</button>
-                </div>
-
-                <div class="d-flex align-items-center gap-2">
-                    <span class="small font-mono d-none d-sm-inline" style="color: var(--text-muted);">Slide:</span>
-                    <button type="button" class="slider-nav-btn" id="projectsPrev" aria-label="Previous Project">
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </button>
-                    <button type="button" class="slider-nav-btn" id="projectsNext" aria-label="Next Project">
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Slick Slider for Live Websites -->
-            <div id="projectsSlider" class="pb-5 reveal-item">
-                <!-- Populated dynamically with all 5 user links + extra showcase -->
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================================================
-         EXPERIENCE TIMELINE SECTION
-         ========================================================================== -->
-    <section id="experience" class="py-5">
-        <div class="container py-4">
-            <div class="row justify-content-center">
-                <div class="col-lg-9">
-                    <div class="text-center mb-5 reveal-item">
-                        <span class="font-mono text-uppercase small" style="color:#22d3ee; letter-spacing: 2px;">// Career Journey</span>
-                        <h2 class="display-6 fw-bold mt-2">3+ Years of Web Development Experience</h2>
-                    </div>
-
-                    <div class="timeline-wrapper reveal-item">
-                        <!-- Role 1 -->
-                        <div class="timeline-node">
-                            <div class="glass-card p-4">
-                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                                    <span class="badge rounded-pill font-mono px-3 py-2" style="background:rgba(6,182,212,0.16); color:#67e8f9; border:1px solid rgba(6,182,212,0.3);">
-                                        2024 – Present
-                                    </span>
-                                    <span class="small font-mono" style="color: var(--text-muted);">Senior CMS & E-Commerce Developer</span>
-                                </div>
-                                <h3 class="h5 fw-bold text-white mb-1">Lead Shopify & WordPress Developer</h3>
-                                <p class="small mb-2" style="color:#818cf8;">Global E-Commerce & Agency Projects</p>
-                                <p class="small mb-0" style="color:#cbd5e1; line-height: 1.65;">
-                                    Developing and maintaining international Shopify stores and custom WordPress platforms (including footwear, wellness, and IT hardware catalogs). Engineering custom Liquid templates, jQuery interactions, and mobile speed optimizations.
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Role 2 -->
-                        <div class="timeline-node">
-                            <div class="glass-card p-4">
-                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                                    <span class="badge rounded-pill font-mono px-3 py-2" style="background:rgba(99,102,241,0.16); color:#a5b4fc; border:1px solid rgba(99,102,241,0.3);">
-                                        2023 – 2024
-                                    </span>
-                                    <span class="small font-mono" style="color: var(--text-muted);">Webflow & WordPress Specialist</span>
-                                </div>
-                                <h3 class="h5 fw-bold text-white mb-1">Frontend & Multi-CMS Web Developer</h3>
-                                <p class="small mb-2" style="color:#22d3ee;">Digital Creative Agency</p>
-                                <p class="small mb-0" style="color:#cbd5e1; line-height: 1.65;">
-                                    Delivered 30+ custom websites across WordPress (Elementor, WooCommerce), Webflow, and Shopify. Converted Figma designs into clean, responsive HTML5, CSS3, Bootstrap, and JavaScript builds.
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Role 3 -->
-                        <div class="timeline-node mb-0">
-                            <div class="glass-card p-4">
-                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                                    <span class="badge rounded-pill font-mono px-3 py-2" style="background:rgba(16,185,129,0.16); color:#6ee7b7; border:1px solid rgba(16,185,129,0.3);">
-                                        2022 – 2023
-                                    </span>
-                                    <span class="small font-mono" style="color: var(--text-muted);">Frontend Foundation</span>
-                                </div>
-                                <h3 class="h5 fw-bold text-white mb-1">Junior Web Designer & WordPress Developer</h3>
-                                <p class="small mb-2" style="color:#34d399;">Web Studio</p>
-                                <p class="small mb-0" style="color:#cbd5e1; line-height: 1.65;">
-                                    Built responsive landing pages, customized WordPress themes, fixed cross-browser CSS/jQuery issues, and handled on-page technical SEO and site migrations.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================================================
-         CONTACT SECTION (CONNECTED TO dkdesigner20@gmail.com)
-         ========================================================================== -->
-    <section id="contact" class="py-5">
-        <div class="container py-4">
-            <div class="text-center mb-5 reveal-item">
-                <span class="font-mono text-uppercase small" style="color:#22d3ee; letter-spacing: 2px;">// Let's Connect</span>
-                <h2 class="display-6 fw-bold mt-2">Start Your Next Website Project</h2>
-                <p class="mx-auto" style="color: var(--text-muted); max-width: 600px;">
-                    Looking for a reliable WordPress, Shopify, Webflow, or Frontend Developer? Send a message directly to my inbox.
-                </p>
-            </div>
-
-            <div class="row g-4">
-                <!-- Contact Details Card -->
-                <div class="col-lg-5 reveal-item">
-                    <div class="glass-card p-4 p-md-5 h-100 d-flex flex-column justify-content-between">
-                        <div>
-                            <h3 class="h4 fw-bold text-white mb-3">Direct Contact</h3>
-                            <p class="small mb-4" style="color: var(--text-muted); line-height: 1.7;">
-                                Click any contact card below to copy instantly, or fill out the inquiry form to reach <strong class="text-white">dkdesigner20@gmail.com</strong>.
-                            </p>
-
-                            <!-- Copy Email Box -->
-                            <div class="p-3 rounded-4 mb-3 d-flex align-items-center justify-content-between" style="background: rgba(9,13,22,0.75); border: 1px solid rgba(255,255,255,0.09); cursor: pointer;" onclick="copyText('dkdesigner20@gmail.com', 'Email address')">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="rounded-3 d-flex align-items-center justify-content-center" style="width:42px; height:42px; background:rgba(6,182,212,0.15); color:#22d3ee;">
-                                        <i class="fa-solid fa-envelope"></i>
-                                    </div>
-                                    <div>
-                                        <div class="small" style="color: var(--text-muted); font-size:0.75rem;">Email (Click to Copy)</div>
-                                        <div class="fw-semibold text-white small">dkdesigner20@gmail.com</div>
-                                    </div>
-                                </div>
-                                <i class="fa-regular fa-copy text-secondary"></i>
-                            </div>
-
-                            <!-- Location Box -->
-                            <div class="p-3 rounded-4 mb-3 d-flex align-items-center gap-3" style="background: rgba(9,13,22,0.75); border: 1px solid rgba(255,255,255,0.09);">
-                                <div class="rounded-3 d-flex align-items-center justify-content-center" style="width:42px; height:42px; background:rgba(99,102,241,0.15); color:#818cf8;">
-                                    <i class="fa-solid fa-location-dot"></i>
-                                </div>
-                                <div>
-                                    <div class="small" style="color: var(--text-muted); font-size:0.75rem;">Availability</div>
-                                    <div class="fw-semibold text-white small">India & Remote Worldwide</div>
-                                </div>
-                            </div>
-
-                            <!-- Featured Live Links Quick List -->
-                            <div class="p-3 rounded-4" style="background: rgba(9,13,22,0.75); border: 1px solid rgba(255,255,255,0.09);">
-                                <div class="small font-mono mb-2" style="color:#22d3ee; font-size:0.75rem;">RECENT LIVE LAUNCHES</div>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <a href="https://www.oldsoles.com.au/" target="_blank" rel="noopener noreferrer" class="tech-tag text-decoration-none">oldsoles.com.au</a>
-                                    <a href="https://pixelwave.tech" target="_blank" rel="noopener noreferrer" class="tech-tag text-decoration-none">pixelwave.tech</a>
-                                    <a href="https://esaitech.com/" target="_blank" rel="noopener noreferrer" class="tech-tag text-decoration-none">esaitech.com</a>
-                                    <a href="https://dnatureusa.com/" target="_blank" rel="noopener noreferrer" class="tech-tag text-decoration-none">dnatureusa.com</a>
-                                    <a href="https://sonshinebarn.com" target="_blank" rel="noopener noreferrer" class="tech-tag text-decoration-none">sonshinebarn.com</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="pt-4 mt-4 border-top d-flex align-items-center justify-content-between" style="border-color: rgba(255,255,255,0.08) !important;">
-                            <span class="small font-mono" style="color: var(--text-muted);">Response time: &lt; 24 hrs</span>
-                            <div class="d-flex gap-2">
-                                <a href="#projects" class="slider-nav-btn" style="width:38px; height:38px;" title="Live Portfolio"><i class="fa-solid fa-briefcase small"></i></a>
-                                <a href="#home" class="slider-nav-btn" style="width:38px; height:38px;" title="Back to Top"><i class="fa-solid fa-arrow-up small"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Contact Form Card -->
-                <div class="col-lg-7 reveal-item">
-                    <div class="glass-card p-4 p-md-5 h-100">
-                        <form id="contactForm" action="https://formsubmit.co/dkdesigner20@gmail.com" method="POST">
-                            <input type="hidden" name="_subject" value="New Website Inquiry for Dinesh Kumar!">
-                            <input type="hidden" name="_captcha" value="false">
-                            <input type="hidden" name="_template" value="table">
-
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <label for="senderName" class="form-label small fw-semibold text-light">Your Name</label>
-                                    <input type="text" class="form-control form-control-dark" id="senderName" name="name" placeholder="Enter your name" required>
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="senderEmail" class="form-label small fw-semibold text-light">Email Address</label>
-                                    <input type="email" class="form-control form-control-dark" id="senderEmail" name="email" placeholder="you@example.com" required>
-                                </div>
-                                <div class="col-12">
-                                    <label for="projectPlatform" class="form-label small fw-semibold text-light">Website Platform / Service</label>
-                                    <select class="form-select form-select-dark" id="projectPlatform" name="service">
-                                        <option value="Shopify Store Development">Shopify Store Development & Customization</option>
-                                        <option value="WordPress / WooCommerce Website">WordPress / WooCommerce Website</option>
-                                        <option value="Webflow / Other CMS">Webflow / Custom CMS Platform</option>
-                                        <option value="HTML5 / CSS3 / Bootstrap / jQuery">Frontend UI (HTML5 / CSS3 / Bootstrap / jQuery)</option>
-                                    </select>
-                                </div>
-                                <div class="col-12">
-                                    <label for="projectMessage" class="form-label small fw-semibold text-light">Project Details</label>
-                                    <textarea class="form-control form-control-dark" id="projectMessage" name="message" rows="4" placeholder="Tell me about your project goals, reference links, or timeline..." required></textarea>
-                                </div>
-                                <div class="col-12 pt-2">
-                                    <button type="submit" id="formSubmitBtn" class="btn-brand w-100 justify-content-center py-3">
-                                        <span id="submitLabel">Send Message to Dinesh</span>
-                                        <i class="fa-solid fa-paper-plane"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================================================
-         FOOTER
-         ========================================================================== -->
-    <footer class="py-4 mt-4 border-top" style="border-color: rgba(255,255,255,0.08) !important;">
-        <div class="container d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2 text-center">
-            <p class="mb-0 small" style="color: var(--text-muted);">
-                &copy; <span id="footerYear"></span> <strong class="text-white">Dinesh Kumar</strong>. Crafted with HTML5, CSS3, Bootstrap 5 & jQuery.
-            </p>
-            <span class="font-mono small" style="color:#22d3ee; cursor:pointer;" onclick="copyText('dkdesigner20@gmail.com', 'Email')">
-                dkdesigner20@gmail.com
-            </span>
-        </div>
-    </footer>
-
-    <!-- ==========================================================================
-         BOOTSTRAP MODAL FOR PROJECT QUICK-VIEW
-         ========================================================================== -->
-    <div class="modal fade" id="projectDetailModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content glass-card border-info" style="background: #0f172a; color: #f8fafc;">
-                <div class="modal-header border-secondary border-opacity-25">
-                    <h5 class="modal-title fw-bold" id="modalProjectTitle">Project Details</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-4" id="modalProjectBody">
-                    <!-- Dynamic content -->
-                </div>
-            </div>
-        </div>
+    <div class="header-actions">
+      <a class="btn red" href="#contact">Contact Us</a>
+      <a class="phone" href="tel:+13164401343"><span>☎</span><div><small>Call Us Now</small><strong>(316) 440-1343</strong></div></a>
     </div>
+  </header>
 
-    <!-- Custom Toast Notification -->
-    <div id="liveToast" class="custom-toast">
-        <i class="fa-solid fa-circle-check fs-5" style="color:#22d3ee;"></i>
-        <span id="liveToastText" class="small fw-medium"></span>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow light">WICHITA'S TRUSTED PAINTING COMPANY</span>
+          <h1>Paint Contractor in<br>Wichita for Homes and<br>Commercial Spaces</h1>
+          <p>Wichita homeowners and businesses choose Bolden's Painting Co. for high-quality painting, on-time delivery, honest pricing, and clean, durable results. Proudly serving Wichita and nearby Kansas communities.</p>
+          <div class="hero-buttons">
+            <a class="btn red" href="#contact">Contact Us</a>
+            <a class="phone hero-phone" href="tel:+13164401343"><span>☎</span><div><small>Call Us Now</small><strong>(316) 440-1343</strong></div></a>
+          </div>
+          <div class="reviews"><span class="google-g">G</span><div><small>Client Reviews</small><strong>5.0 ★★★★★</strong></div></div>
+        </div>
+        <form class="quote-card" id="contact">
+          <h3>Let’s Get in Touch</h3>
+          <p>Tell us what you need. We’ll respond quickly.</p>
+          <label>First Name<input placeholder="Enter First Name"></label>
+          <div class="form-row">
+            <label>Email Id<input type="email" placeholder="Enter Email Id"></label>
+            <label>Phone No.<input type="tel" placeholder="Enter Phone No."></label>
+          </div>
+          <label>Services
+            <select><option>Select Service</option><option>Residential Painting</option><option>Commercial Painting</option><option>Epoxy Flooring</option></select>
+          </label>
+          <label>Message<textarea placeholder="Type your message here"></textarea></label>
+          <button class="btn red" type="submit">Submit</button>
+          <p class="form-note" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <span>🏅 30+ Years in Business</span><span>👥 Family Owned and Locally Operated</span>
+        <span>💰 Affordable, Honest & Friendly</span><span>♡ Reliable</span><span>🛡 Trusted</span>
+      </div>
+    </section>
+
+    <section class="about section" id="about">
+      <div class="container split">
+        <div class="team-photo">
+          <img src="assets/team.svg" alt="Painting team">
+          <div class="guarantee"><b>◯</b><div><strong>99.9%</strong><small>Satisfaction Guarantee</small></div></div>
+        </div>
+        <div class="copy">
+          <span class="eyebrow">ABOUT BOLDEN'S</span>
+          <h2>Our Team Makes Bolden’s<br>What It Is</h2>
+          <p>For over 30 years, Bolden’s Painting Co. has proudly served Wichita and Sedgwick County with dependable painting and restoration services. As a family-owned company, built on three generations of craftsmanship, we believe lasting results begin with proper preparation, quality materials, and careful attention to detail.</p>
+          <p>From residential homes to commercial spaces, our experienced team delivers clean, professional finishes with honest pricing. We’re committed to treating every property with respect while providing reliable workmanship and results you’ll be proud to show.</p>
+          <ul class="checks"><li>Expert Craftsmanship</li><li>Quality Materials</li><li>30+ Years</li><li>Honest Pricing</li></ul>
+          <a class="btn red" href="#contact">About Us</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services section" id="services">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">OUR SERVICES</span><h2>Professional Wichita House Painting</h2><p>Tell us what you're painting. Our Paint Contractor in Wichita handles the rest.</p></div>
+        <div class="service-cards">
+          <article style="--bg:url('assets/hero.svg')"><h3>Residential Painting</h3><button>↗</button></article>
+          <article class="active" style="--bg:url('assets/interior.svg')"><h3>Commercial Painting</h3><button>↗</button></article>
+          <article style="--bg:url('assets/house.svg')"><h3>Epoxy Flooring</h3><button>↗</button></article>
+        </div>
+
+        <div class="section-heading prep-heading"><span class="eyebrow">WHY CHOOSE US</span><h2>Why Proper Paint Preparation Matters?</h2><p>Good preparation creates the foundation for a lasting paint job. Simply applying new paint over an old or damaged surface can lead to uneven coverage, peeling, and other problems.</p></div>
+        <div class="prep-grid">
+          <article><i>♧</i><h3>Surface Cleaning</h3><p>Dirt, dust, grease, and other buildup are removed so paint can bond properly.</p></article>
+          <article><i>▰</i><h3>Paint Removal</h3><p>Loose, peeling, or damaged paint is stripped before new coatings are applied.</p></article>
+          <article><i>▦</i><h3>Surface Repairs</h3><p>Cracks, holes and minor imperfections are addressed to create a smoother finish.</p></article>
+          <article><i>⌛</i><h3>Sanding</h3><p>Rough areas are smoothed and glossy surfaces are prepared for better paint adhesion.</p></article>
+          <article><i>◎</i><h3>Priming</h3><p>Primer may be used where needed to seal surfaces and improve coverage.</p></article>
+          <article class="prep-cta"><p>Taking time to prepare the surface can help prevent premature paint failure and reduce the need for frequent touch-ups.</p><a class="btn red" href="#contact">Contact Us</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <div class="container cta-inner"><div><h2>Ready to Make Your Space<br>Look Amazing?</h2><p>Get your home or business a fresh, professional look with help from a trusted local house painter in Wichita, KS. With decades of experience, the team can help.</p><div class="hero-buttons"><a class="btn red" href="#contact">Contact Us</a><a class="phone" href="tel:+13164401343"><span>☎</span><div><small>Call Us Now</small><strong>(316) 440-1343</strong></div></a></div></div></div>
+    </section>
+
+    <section class="signs section">
+      <div class="container split signs-grid">
+        <div class="copy"><h2>Signs Your Property Needs Paint<br>Contractor in Wichita</h2><p>A fresh coat of paint can improve your property's appearance while helping protect exterior and interior surfaces. Knowing the early signs of paint failure can help you act before minor issues become major problems.</p>
+          <div class="sign-list">
+            <a href="#"><i>▧</i><div><strong>Faded Color</strong><small>Paint that looks noticeably dull or washed out may have lost its original color.</small></div><b>↗</b></a>
+            <a href="#"><i>◉</i><strong>Peeling Paint</strong><b>→</b></a><a href="#"><i>▦</i><strong>Cracking</strong><b>→</b></a>
+            <a href="#"><i>♨</i><strong>Stains</strong><b>→</b></a><a href="#"><i>▧</i><strong>Bubbling</strong><b>→</b></a>
+            <a href="#"><i>◩</i><strong>Chalking</strong><b>→</b></a><a href="#"><i>▥</i><strong>Visible Surface Wear</strong><b>→</b></a>
+          </div>
+          <p>If you are noticing several signs, scheduling a professional painting estimate in Wichita, KS can help determine the condition of your surfaces.</p><a class="btn red" href="#contact">Contact Us</a>
+        </div>
+        <div class="house-photo"><img src="assets/house.svg" alt="Painted house"></div>
+      </div>
+    </section>
+
+    <section class="legacy section">
+      <div class="container legacy-inner">
+        <img src="assets/interior.svg" alt="Commercial interior">
+        <div><h3>A Family Legacy of<br>Craftsmanship Serving<br>Wichita & Sedgwick County</h3><p>We take pride in working with every customer.</p><ul><li>Dedicated and detailed workmanship</li><li>Generations of experience</li><li>High-quality materials</li></ul><a class="phone" href="tel:+13164401343"><span>☎</span><div><small>Call Us Now</small><strong>(316) 440-1343</strong></div></a></div>
+      </div>
+    </section>
+
+    <section class="gallery section" id="gallery">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">OUR GALLERY</span></div>
+        <div class="gallery-grid">
+          <img src="assets/house.svg" alt=""><img src="assets/interior.svg" alt=""><img src="assets/hero.svg" alt="">
+          <img src="assets/team.svg" alt=""><img src="assets/truck.svg" alt=""><img src="assets/house.svg" alt="">
+          <img src="assets/interior.svg" alt=""><img src="assets/hero.svg" alt=""><img src="assets/house.svg" alt=""><img src="assets/team.svg" alt="">
+        </div>
+        <div class="center"><a class="btn red" href="#">View All Gallery</a></div>
+      </div>
+    </section>
+
+    <section class="areas section">
+      <div class="container areas-inner">
+        <div class="areas-photo"><img src="assets/house.svg" alt="House"></div>
+        <div><span class="eyebrow">SERVICE AREAS</span><h2>Area We Serve</h2><p>Proudly serving Wichita and surrounding communities</p>
+          <div class="area-list"><span>◎ Wichita</span><span>◎ Derby</span><span>◎ Andover</span><span>◎ Haysville</span><span>◎ El Dorado</span><span>◎ Goddard</span><span>◎ Rose Hill</span><span>◎ Augusta</span><span>◎ Park City</span><span>◎ Maize</span></div>
+          <a class="btn red" href="#contact">Contact Us</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="process section">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">OUR PROCESS</span><h2>Our Wichita Painting Process</h2><p>A step-by-step journey through our painting process that ensures quality.</p></div>
+        <div class="process-grid">
+          <article><b>1.</b><i>▧</i><h3>Preparing Assessment</h3><p>We assess the surface and identify all preparation needs.</p></article>
+          <article><b>2.</b><i>▦</i><h3>Project Preparation</h3><p>Loose paint and debris are removed from affected areas.</p></article>
+          <article><b>3.</b><i>♙</i><h3>Surface Preparation</h3><p>We clean, scrape and smooth the surfaces.</p></article>
+          <article><b>4.</b><i>▰</i><h3>Paint Application</h3><p>We apply paint evenly and carefully for lasting results.</p></article>
+          <article><b>5.</b><i>▣</i><h3>Detail Work</h3><p>Edges and trim are painted neatly.</p></article>
+          <article><b>6.</b><i>◎</i><h3>Final Inspection</h3><p>We walk through the project and complete the job.</p></article>
+        </div><div class="center"><a class="btn red" href="#contact">Contact Us</a></div>
+      </div>
+    </section>
+
+    <section class="truck-banner"></section>
+
+    <section class="faq section" id="faq">
+      <div class="container">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details open><summary>Can peeling paint be painted over?</summary><p>Loose or peeling paint should be removed and the surface properly prepared before applying new paint. This helps the new coating bond and last.</p></details>
+          <details><summary>What causes exterior paint to fade?</summary><p>Sun exposure, weather, and age can fade exterior paint over time. Proper surface preparation and quality coatings help extend its life.</p></details>
+          <details><summary>What does bubbling paint mean?</summary><p>Bubbling can point to trapped moisture, heat, or poor adhesion. The cause should be addressed before repainting.</p></details>
+          <details><summary>How does a painting contractor inspect a property?</summary><p>A professional reviews the surfaces, existing paint condition, repairs, and preparation needed before providing an estimate.</p></details>
+          <details><summary>What is included in the painting process?</summary><p>Our process includes assessment, surface preparation, paint application, detail work, and a final inspection.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="map" aria-label="Service area map"><div class="map-label">Wichita, KS 67216</div></section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><div class="footer-brand">BOLDEN'S<br><span>PAINTING CO.</span></div><p>Bolden’s Painting Co. is a trusted painting company delivering high-quality residential and commercial painting, and exterior painting in Wichita, Kansas.</p><p>Working with homeowners, businesses, and property managers.</p></div>
+      <div><h3>Quick Links</h3><a>Home</a><a>About Us</a><a>Services</a><a>Gallery</a><a>FAQ</a><a>Contact Us</a></div>
+      <div><h3>Services</h3><a>Residential Painting</a><a>Commercial Painting</a><a>Epoxy Flooring</a><a>Exterior Painting</a></div>
+      <div><h3>Residential</h3><a>Interior Painting</a><a>Exterior Painting</a><a>Cabinet Painting</a></div>
+      <div><h3>Contact Us</h3><p>4518 S Greenwood Rd, Ste 2<br>Wichita, KS 67216</p><p>📞 (316) 440-1343</p></div>
     </div>
-
-    <!-- ==========================================================================
-         SCRIPTS: JQUERY, BOOTSTRAP 5 BUNDLE & SLICK CAROUSEL
-         ========================================================================== -->
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
-
-    <script>
-        $(document).ready(function () {
-            // 1. Current Year
-            $('#footerYear').text(new Date().getFullYear());
-
-            // 2. Profile Image Safety Fallback Check (Ensures image never shows broken icon)
-            const heroImg = document.getElementById('heroProfileImg');
-            if (heroImg) {
-                heroImg.addEventListener('error', function () {
-                    this.src = 'https://placehold.co/420x480/101726/22d3ee?text=Dinesh+Kumar';
-                });
-            }
-
-            // 3. Navbar Scroll Styling & Auto-Close Mobile Nav
-            $(window).on('scroll', function () {
-                if ($(this).scrollTop() > 35) {
-                    $('#mainNavbar').addClass('scrolled');
-                } else {
-                    $('#mainNavbar').removeClass('scrolled');
-                }
-            });
-
-            $('.navbar-nav .nav-link').on('click', function () {
-                const navCollapse = document.getElementById('navbarNav');
-                if (navCollapse && navCollapse.classList.contains('show')) {
-                    bootstrap.Collapse.getInstance(navCollapse).hide();
-                }
-            });
-
-            // 4. Typing Animation in Hero
-            const titles = [
-                "WordPress & Shopify Developer",
-                "Frontend & Bootstrap Specialist",
-                "Webflow & Custom CMS Expert",
-                "HTML5, CSS3 & jQuery Developer"
-            ];
-            let tIdx = 0;
-            let cIdx = 0;
-            let deleting = false;
-
-            function runTyping() {
-                const current = titles[tIdx];
-                if (deleting) {
-                    cIdx--;
-                    $('#typedRole').text(current.substring(0, cIdx));
-                } else {
-                    cIdx++;
-                    $('#typedRole').text(current.substring(0, cIdx));
-                }
-
-                let delay = deleting ? 45 : 85;
-                if (!deleting && cIdx === current.length) {
-                    delay = 1800;
-                    deleting = true;
-                } else if (deleting && cIdx === 0) {
-                    deleting = false;
-                    tIdx = (tIdx + 1) % titles.length;
-                    delay = 350;
-                }
-                setTimeout(runTyping, delay);
-            }
-            runTyping();
-
-            // 5. Skills Data & Slick Slider Initialization
-            const skillsList = [
-                {
-                    name: "HTML5 & Semantic UI",
-                    percent: 96,
-                    exp: "3+ Years",
-                    icon: "fa-brands fa-html5",
-                    color: "#fb923c",
-                    bg: "rgba(251, 146, 60, 0.15)",
-                    desc: "Clean, accessible, SEO-ready page architecture and landing pages."
-                },
-                {
-                    name: "CSS3 & Bootstrap 5",
-                    percent: 95,
-                    exp: "3+ Years",
-                    icon: "fa-brands fa-bootstrap",
-                    color: "#38bdf8",
-                    bg: "rgba(56, 189, 248, 0.15)",
-                    desc: "Responsive grids, glassmorphism, keyframe animations & mobile-first layouts."
-                },
-                {
-                    name: "JavaScript (ES6+)",
-                    percent: 88,
-                    exp: "3 Years",
-                    icon: "fa-brands fa-js",
-                    color: "#facc15",
-                    bg: "rgba(250, 204, 21, 0.15)",
-                    desc: "Interactive filtering, AJAX carts, dynamic calculators & DOM logic."
-                },
-                {
-                    name: "jQuery & Sliders",
-                    percent: 92,
-                    exp: "3+ Years",
-                    icon: "fa-solid fa-code",
-                    color: "#22d3ee",
-                    bg: "rgba(34, 211, 238, 0.15)",
-                    desc: "Slick Carousel, Owl Carousel, custom tabs, smooth scroll & UI effects."
-                },
-                {
-                    name: "Shopify & Liquid",
-                    percent: 95,
-                    exp: "3+ Years",
-                    icon: "fa-brands fa-shopify",
-                    color: "#34d399",
-                    bg: "rgba(52, 211, 153, 0.15)",
-                    desc: "Custom Liquid sections, theme setups, product variants & CRO optimization."
-                },
-                {
-                    name: "WordPress & WooCommerce",
-                    percent: 96,
-                    exp: "3+ Years",
-                    icon: "fa-brands fa-wordpress",
-                    color: "#818cf8",
-                    bg: "rgba(129, 140, 248, 0.15)",
-                    desc: "Elementor Pro, Divi, custom themes, speed tuning & e-commerce stores."
-                },
-                {
-                    name: "Webflow & Visual CMS",
-                    percent: 87,
-                    exp: "2+ Years",
-                    icon: "fa-solid fa-layer-group",
-                    color: "#c084fc",
-                    bg: "rgba(192, 132, 252, 0.15)",
-                    desc: "Dynamic CMS collections, custom interactions & pixel-accurate builds."
-                },
-                {
-                    name: "All Extra CMS Platforms",
-                    percent: 90,
-                    exp: "3 Years",
-                    icon: "fa-solid fa-cubes",
-                    color: "#f472b6",
-                    bg: "rgba(244, 114, 182, 0.15)",
-                    desc: "Wix, Squarespace, BigCommerce & custom admin dashboard integrations."
-                }
-            ];
-
-            const $skillsSlider = $('#skillsSlider');
-            skillsList.forEach(skill => {
-                $skillsSlider.append(`
-                    <div>
-                        <div class="glass-card p-4 h-100">
-                            <div class="d-flex align-items-center justify-content-between mb-3">
-                                <div class="rounded-3 d-flex align-items-center justify-content-center" style="width:48px; height:48px; background:${skill.bg}; color:${skill.color}; font-size:1.45rem;">
-                                    <i class="${skill.icon}"></i>
-                                </div>
-                                <span class="badge rounded-pill font-mono" style="background:rgba(255,255,255,0.07); color:#cbd5e1;">
-                                    ${skill.exp}
-                                </span>
-                            </div>
-                            <h3 class="h5 fw-bold text-white mb-1">${skill.name}</h3>
-                            <p class="small mb-3" style="color: var(--text-muted); min-height: 42px;">${skill.desc}</p>
-                            <div class="d-flex justify-content-between small font-mono mb-1">
-                                <span style="color:#94a3b8;">Proficiency</span>
-                                <span style="color:#22d3ee;">${skill.percent}%</span>
-                            </div>
-                            <div class="skill-progress-track">
-                                <div class="skill-progress-fill" style="width:${skill.percent}%;"></div>
-                            </div>
-                        </div>
-                    </div>
-                `);
-            });
-
-            $skillsSlider.slick({
-                slidesToShow: 4,
-                slidesToScroll: 1,
-                autoplay: true,
-                autoplaySpeed: 2800,
-                arrows: false,
-                dots: true,
-                responsive: [
-                    { breakpoint: 1200, settings: { slidesToShow: 3 } },
-                    { breakpoint: 992, settings: { slidesToShow: 2 } },
-                    { breakpoint: 576, settings: { slidesToShow: 1 } }
-                ]
-            });
-
-            $('#skillsPrev').on('click', () => $skillsSlider.slick('slickPrev'));
-            $('#skillsNext').on('click', () => $skillsSlider.slick('slickNext'));
-
-            // 6. Featured Live Projects Data (Including all 5 User Links)
-            const liveProjects = [
-                {
-                    title: "Old Soles Australia",
-                    domain: "oldsoles.com.au",
-                    url: "https://www.oldsoles.com.au/",
-                    category: "shopify",
-                    platform: "Shopify E-Commerce",
-                    gradient: "linear-gradient(135deg, rgba(16,185,129,0.28), rgba(6,182,212,0.12))",
-                    icon: "fa-brands fa-shopify",
-                    iconColor: "#34d399",
-                    summary: "International Australian footwear brand e-commerce store with responsive product collections, size filtering, and smooth checkout UX.",
-                    tech: ["Shopify", "Liquid", "CSS3", "JavaScript"],
-                    highlights: [
-                        "Customized responsive collection grids and product variant selectors",
-                        "Mobile-first shopping navigation and fast-loading product galleries",
-                        "Conversion-focused cart & international storefront experience"
-                    ]
-                },
-                {
-                    title: "PixelWave Tech",
-                    domain: "pixelwave.tech",
-                    url: "https://pixelwave.tech",
-                    category: "frontend",
-                    platform: "Modern Tech & Agency UI",
-                    gradient: "linear-gradient(135deg, rgba(99,102,241,0.32), rgba(168,85,247,0.14))",
-                    icon: "fa-solid fa-wand-magic-sparkles",
-                    iconColor: "#a5b4fc",
-                    summary: "Sleek technology & digital solutions website engineered with modern UI animations, interactive sections, and responsive grids.",
-                    tech: ["HTML5", "CSS3", "JavaScript", "Webflow / UI"],
-                    highlights: [
-                        "High-contrast modern dark/tech aesthetic with smooth motion effects",
-                        "Fully responsive service showcases and interactive call-to-actions",
-                        "Optimized asset loading for snappy cross-device performance"
-                    ]
-                },
-                {
-                    title: "EsaiTech Enterprise Store",
-                    domain: "esaitech.com",
-                    url: "https://esaitech.com/",
-                    category: "shopify",
-                    platform: "IT Hardware E-Commerce",
-                    gradient: "linear-gradient(135deg, rgba(6,182,212,0.3), rgba(59,130,246,0.14))",
-                    icon: "fa-solid fa-server",
-                    iconColor: "#22d3ee",
-                    summary: "Large-scale enterprise IT hardware & networking e-commerce storefront designed for fast catalog browsing and B2B/B2C orders.",
-                    tech: ["E-Commerce CMS", "HTML5", "jQuery", "CSS3"],
-                    highlights: [
-                        "Structured multi-category navigation for thousands of hardware SKUs",
-                        "Clean product specification layouts and quick-quote/cart flows",
-                        "Responsive desktop & mobile search usability enhancements"
-                    ]
-                },
-                {
-                    title: "D-Nature USA",
-                    domain: "dnatureusa.com",
-                    url: "https://dnatureusa.com/",
-                    category: "shopify",
-                    platform: "Health & Wellness Store",
-                    gradient: "linear-gradient(135deg, rgba(52,211,153,0.28), rgba(250,204,21,0.12))",
-                    icon: "fa-solid fa-leaf",
-                    iconColor: "#6ee7b7",
-                    summary: "US-based natural health & wellness e-commerce website featuring clean product storytelling, trust badges, and mobile checkout.",
-                    tech: ["Shopify", "Custom Sections", "CSS3", "jQuery"],
-                    highlights: [
-                        "Custom product benefit highlights and ingredient storytelling blocks",
-                        "Responsive banner sliders and mobile-optimized product pages",
-                        "Streamlined checkout experience built to maximize conversions"
-                    ]
-                },
-                {
-                    title: "Sonshine Barn",
-                    domain: "sonshinebarn.com",
-                    url: "https://sonshinebarn.com",
-                    category: "wordpress",
-                    platform: "WordPress / Brand Website",
-                    gradient: "linear-gradient(135deg, rgba(245,158,11,0.28), rgba(236,72,153,0.12))",
-                    icon: "fa-brands fa-wordpress",
-                    iconColor: "#fbbf24",
-                    summary: "Warm, inviting custom brand & venue website built on WordPress with visual photo galleries, event info, and mobile responsiveness.",
-                    tech: ["WordPress", "Custom Theme", "Bootstrap", "jQuery"],
-                    highlights: [
-                        "Custom visual layout tailored to brand identity and storytelling",
-                        "Interactive photo galleries and easy-to-manage CMS content blocks",
-                        "Fast loading times and seamless mobile/tablet adaptability"
-                    ]
-                },
-                {
-                    title: "Custom Multi-CMS Agency Portal",
-                    domain: "dkdesigner.dev",
-                    url: "#contact",
-                    category: "wordpress",
-                    platform: "WordPress & Webflow Solution",
-                    gradient: "linear-gradient(135deg, rgba(139,92,246,0.28), rgba(6,182,212,0.14))",
-                    icon: "fa-solid fa-layer-group",
-                    iconColor: "#c084fc",
-                    summary: "Bespoke corporate & WooCommerce solution combining custom Elementor templates, jQuery sliders, and technical SEO architecture.",
-                    tech: ["WordPress", "WooCommerce", "Bootstrap 5", "jQuery"],
-                    highlights: [
-                        "Reusable custom page builder blocks for effortless client editing",
-                        "Interactive sliders, lead-capture forms, and schema optimization",
-                        "95+ Google PageSpeed performance optimization"
-                    ]
-                }
-            ];
-
-            const $projectsSlider = $('#projectsSlider');
-
-            function buildProjectsSlider(filterCategory) {
-                if ($projectsSlider.hasClass('slick-initialized')) {
-                    $projectsSlider.slick('unslick');
-                }
-                $projectsSlider.empty();
-
-                const filtered = filterCategory === 'all'
-                    ? liveProjects
-                    : liveProjects.filter(item => item.category === filterCategory);
-
-                filtered.forEach(proj => {
-                    const origIndex = liveProjects.indexOf(proj);
-                    const isExternal = proj.url.startsWith('http');
-                    const targetAttr = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
-
-                    $projectsSlider.append(`
-                        <div>
-                            <div class="glass-card overflow-hidden h-100 d-flex flex-column justify-content-between">
-                                <div>
-                                    <!-- Browser Mockup Preview Header -->
-                                    <div class="browser-preview">
-                                        <div class="browser-topbar">
-                                            <div class="browser-dots">
-                                                <span style="background:#ef4444;"></span>
-                                                <span style="background:#f59e0b;"></span>
-                                                <span style="background:#10b981;"></span>
-                                            </div>
-                                            <a href="${proj.url}" ${targetAttr} class="browser-url-bar text-decoration-none" title="${proj.url}">
-                                                <i class="fa-solid fa-lock me-1" style="font-size:0.62rem; color:#10b981;"></i>${proj.domain}
-                                            </a>
-                                        </div>
-
-                                        <div class="project-banner-visual" style="background: ${proj.gradient};">
-                                            <div class="d-flex align-items-center justify-content-between">
-                                                <span class="badge rounded-pill font-mono" style="background:rgba(9,13,22,0.75); border:1px solid rgba(255,255,255,0.12); color:#e2e8f0;">
-                                                    ${proj.platform}
-                                                </span>
-                                                <div class="rounded-3 d-flex align-items-center justify-content-center" style="width:40px; height:40px; background:rgba(9,13,22,0.75); color:${proj.iconColor}; font-size:1.2rem;">
-                                                    <i class="${proj.icon}"></i>
-                                                </div>
-                                            </div>
-                                            <div>
-                                                <h3 class="h5 fw-bold text-white mb-0">${proj.title}</h3>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Card Body -->
-                                    <div class="p-4">
-                                        <p class="small mb-3" style="color: var(--text-muted); line-height: 1.65;">
-                                            ${proj.summary}
-                                        </p>
-                                        <div class="d-flex flex-wrap gap-1 mb-2">
-                                            ${proj.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Card Action Buttons -->
-                                <div class="px-4 pb-4 pt-1 d-flex gap-2">
-                                    <a href="${proj.url}" ${targetAttr} class="btn-brand flex-grow-1 justify-content-center py-2 px-3 small">
-                                        <span>Visit Live Site</span>
-                                        <i class="fa-solid fa-arrow-up-right-from-square small"></i>
-                                    </a>
-                                    <button type="button" class="btn-glass py-2 px-3 small" onclick="openProjectDetails(${origIndex})" title="View Project Highlights">
-                                        <i class="fa-solid fa-circle-info"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    `);
-                });
-
-                $projectsSlider.slick({
-                    slidesToShow: 3,
-                    slidesToScroll: 1,
-                    autoplay: true,
-                    autoplaySpeed: 3400,
-                    arrows: false,
-                    dots: true,
-                    responsive: [
-                        { breakpoint: 992, settings: { slidesToShow: 2 } },
-                        { breakpoint: 768, settings: { slidesToShow: 1 } }
-                    ]
-                });
-            }
-
-            buildProjectsSlider('all');
-
-            $('#projectsPrev').on('click', () => $projectsSlider.slick('slickPrev'));
-            $('#projectsNext').on('click', () => $projectsSlider.slick('slickNext'));
-
-            // Filter Pills Click Handler
-            $('#projectFilterBar .filter-pill').on('click', function () {
-                $('#projectFilterBar .filter-pill').removeClass('active');
-                $(this).addClass('active');
-                buildProjectsSlider($(this).data('filter'));
-            });
-
-            // 7. Project Quick-View Modal Function
-            window.openProjectDetails = function (index) {
-                const p = liveProjects[index];
-                const isExternal = p.url.startsWith('http');
-                const targetAttr = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
-
-                $('#modalProjectTitle').text(p.title);
-                $('#modalProjectBody').html(`
-                    <div class="mb-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
-                        <span class="badge rounded-pill font-mono px-3 py-2" style="background:rgba(6,182,212,0.15); color:#67e8f9; border:1px solid rgba(6,182,212,0.3);">
-                            ${p.platform}
-                        </span>
-                        <span class="font-mono small" style="color:#94a3b8;">${p.domain}</span>
-                    </div>
-                    <p style="color:#cbd5e1; line-height:1.7;">${p.summary}</p>
-                    <h6 class="font-mono text-uppercase small mt-4 mb-3" style="color:#22d3ee;">Key Development Highlights</h6>
-                    <ul class="list-unstyled mb-4">
-                        ${p.highlights.map(h => `
-                            <li class="d-flex align-items-start gap-2 mb-2 small text-light">
-                                <i class="fa-solid fa-circle-check mt-1" style="color:#10b981;"></i>
-                                <span>${h}</span>
-                            </li>
-                        `).join('')}
-                    </ul>
-                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-3 border-top border-secondary border-opacity-25">
-                        <div class="d-flex flex-wrap gap-1">
-                            ${p.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}
-                        </div>
-                        <a href="${p.url}" ${targetAttr} class="btn-brand py-2 px-4 small">
-                            <span>Open Live Website</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square small"></i>
-                        </a>
-                    </div>
-                `);
-
-                const modalEl = new bootstrap.Modal(document.getElementById('projectDetailModal'));
-                modalEl.show();
-            };
-
-            // 8. Toast & Clipboard Copy Utility
-            window.showToastMsg = function (msg) {
-                $('#liveToastText').text(msg);
-                $('#liveToast').addClass('show');
-                setTimeout(() => $('#liveToast').removeClass('show'), 3600);
-            };
-
-            window.copyText = function (text, label) {
-                const tempInput = document.createElement('textarea');
-                tempInput.value = text;
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                document.execCommand('copy');
-                document.body.removeChild(tempInput);
-                showToastMsg(`${label} copied: ${text}`);
-            };
-
-            // 9. Contact Form Submission to dkdesigner20@gmail.com
-            $('#contactForm').on('submit', async function (e) {
-                e.preventDefault();
-                const form = this;
-                const sender = $('#senderName').val().trim();
-                const formData = new FormData(form);
-
-                $('#formSubmitBtn').prop('disabled', true).css('opacity', '0.75');
-                $('#submitLabel').text('Sending Message...');
-
-                try {
-                    const res = await fetch('https://formsubmit.co/ajax/dkdesigner20@gmail.com', {
-                        method: 'POST',
-                        headers: { 'Accept': 'application/json' },
-                        body: formData
-                    });
-                    const data = await res.json();
-                    if (res.ok || data.success) {
-                        showToastMsg(`Thank you ${sender}! Your message was sent to dkdesigner20@gmail.com.`);
-                        form.reset();
-                    } else {
-                        form.submit();
-                    }
-                } catch (err) {
-                    form.submit();
-                } finally {
-                    $('#formSubmitBtn').prop('disabled', false).css('opacity', '1');
-                    $('#submitLabel').text('Send Message to Dinesh');
-                }
-            });
-
-            // 10. Scroll Reveal Animation via IntersectionObserver
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
-        });
-    </script>
+  </footer>
+  <script src="script.js"></script>
 </body>
 </html>

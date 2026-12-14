@@ -1,26 +1,31 @@
-document.getElementById('year').textContent = new Date().getFullYear();
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const menuToggle = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.nav');
 
-// Typing effect
-const words = ['WordPress', 'Shopify', 'Elementor', 'custom CMS'];
-const el = document.getElementById('typed');
-let w = 0, c = words[0].length, del = true;
-if (!reduce) (function tick() {
-  const word = words[w];
-  el.textContent = word.slice(0, c);
-  if (del) { c--; if (c < 0) { del = false; w = (w + 1) % words.length; c = 0; } }
-  else { c++; if (c > words[w].length) { del = true; c = words[w].length; setTimeout(tick, 1400); return; } }
-  setTimeout(tick, del ? 45 : 85);
-})();
+menuToggle.addEventListener('click', () => {
+  const isOpen = nav.classList.toggle('is-open');
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
+  menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+});
 
-// Reveal, counters, skill bars
-document.querySelectorAll('.section-heading,.project-card,.about-copy,.stats>div,.bar,.contact>*').forEach(e => e.classList.add('reveal'));
-const io = new IntersectionObserver(entries => entries.forEach(en => {
-  if (!en.isIntersecting) return;
-  const t = en.target; t.classList.add('in'); io.unobserve(t);
-  if (t.dataset.level) t.querySelector('i').style.setProperty('--w', t.dataset.level + '%');
-  const n = t.querySelector('[data-count]');
-  if (n) { const max = +n.dataset.count; let v = 0;
-    const id = setInterval(() => { n.textContent = ++v; if (v >= max) clearInterval(id); }, 280); }
-}), { threshold: .2 });
-document.querySelectorAll('.reveal').forEach(e => io.observe(e));
+nav.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => {
+    nav.classList.remove('is-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open menu');
+  });
+});
+
+document.querySelector('.quote-card').addEventListener('submit', (event) => {
+  event.preventDefault();
+  event.currentTarget.querySelector('.form-note').textContent =
+    'This preview form is not connected yet. Call (316) 440-1343 to request a quote.';
+});
+
+document.querySelectorAll('.faq-list details').forEach((detail) => {
+  detail.addEventListener('toggle', () => {
+    if (!detail.open) return;
+    document.querySelectorAll('.faq-list details').forEach((other) => {
+      if (other !== detail) other.open = false;
+    });
+  });
+});
